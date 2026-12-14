@@ -39,6 +39,14 @@ body { min-height: 100vh; background: #f3f4f6; font-family: var(--tec-font); }
   background: url('/img/logo1.png') center/contain no-repeat;
   filter: drop-shadow(0 4px 16px rgba(56, 189, 248, .22));
 }
+/* Nombre del sistema: va pegado al wordmark del logo, en su mismo eje y en el
+   cian del logo, para leerse como una sola firma "Tecomnet / Inventario". */
+.sidebar .brand { flex-direction: column; }
+.sidebar .brand-name {
+  margin-top: -.55rem;
+  font-size: 1.15rem; font-weight: 700; letter-spacing: .02em; line-height: 1.2;
+  color: #a5f3fc;
+}
 .sidebar .nav-link {
   position: relative;
   display: flex; align-items: center; gap: .8rem; color: #cbd5e1;

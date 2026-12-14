@@ -96,7 +96,9 @@ export default function AppLayout({ active, children }: Props) {
   return (
     <div className={`layout${collapsed ? ' collapsed' : ''}`} id="layout">
       <aside className="sidebar">
-        <div className="brand" role="img" aria-label="Inventario" />
+        <div className="brand">
+          <span className="brand-name">Inventario</span>
+        </div>
         <nav className="nav flex-column">
           {nav.map((n) =>
             'group' in n ? (
