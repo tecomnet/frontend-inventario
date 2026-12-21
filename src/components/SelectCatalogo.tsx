@@ -13,6 +13,7 @@ const URLS = {
   productos: `${API}/Productos`,
   proveedores: `${API}/Catalogos/proveedores`,
   tiposTransaccion: `${API}/Catalogos/tipostransaccion`,
+  materiales: `${API}/Catalogos/materiales`,
 };
 
 interface Opcion { id: number; descripcion: string; empresaId?: number; udnId?: number }

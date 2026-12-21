@@ -33,10 +33,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /**
-         * Busca un ajuste por id.
-         * @description Recibe la consulta en el cuerpo de la petición.
-         */
+        /** Busca un ajuste por id. */
         get: operations["Ajustes_GetById"];
         put?: never;
         post?: never;
@@ -243,6 +240,100 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/Catalogos/materiales": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Lista los materiales.
+         * @description Sin page, pageSize ni search devuelve el arreglo completo; con cualquiera de ellos responde un PagedResult.
+         */
+        get: operations["Catalogos_GetMateriales"];
+        put?: never;
+        /**
+         * Crea un material.
+         * @description Devuelve el registro creado.
+         */
+        post: operations["Catalogos_CreateMaterial"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/Catalogos/materiales/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Actualiza un material.
+         * @description Responde 400 si el id de la ruta no coincide con el del cuerpo.
+         */
+        put: operations["Catalogos_UpdateMaterial"];
+        post?: never;
+        /**
+         * Elimina un material.
+         * @description Responde 409 si algún producto usa el material; no se borra en cascada.
+         */
+        delete: operations["Catalogos_DeleteMaterial"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/Catalogos/metodosdepago": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Lista los métodos de pago.
+         * @description Sin page, pageSize ni search devuelve el arreglo completo; con cualquiera de ellos responde un PagedResult.
+         */
+        get: operations["Catalogos_GetMetodosDePago"];
+        put?: never;
+        /**
+         * Crea un método de pago.
+         * @description Devuelve el registro creado.
+         */
+        post: operations["Catalogos_CreateMetodoDePago"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/Catalogos/metodosdepago/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Busca un método de pago por id. */
+        get: operations["Catalogos_GetMetodoDePagoById"];
+        /**
+         * Actualiza un método de pago.
+         * @description Responde 400 si el id de la ruta no coincide con el del cuerpo.
+         */
+        put: operations["Catalogos_UpdateMetodoDePago"];
+        post?: never;
+        /** Elimina un método de pago. */
+        delete: operations["Catalogos_DeleteMetodoDePago"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/Catalogos/presentaciones": {
         parameters: {
             query?: never;
@@ -299,13 +390,13 @@ export interface paths {
          * Lista los proveedores.
          * @description Sin page, pageSize ni search devuelve el arreglo completo; con cualquiera de ellos responde un PagedResult.
          */
-        get: operations["Catalogos_GetProveedores"];
+        get: operations["Proveedores_GetProveedores"];
         put?: never;
         /**
          * Crea un proveedor.
          * @description Devuelve el registro creado.
          */
-        post: operations["Catalogos_CreateProveedor"];
+        post: operations["Proveedores_CreateProveedor"];
         delete?: never;
         options?: never;
         head?: never;
@@ -324,10 +415,10 @@ export interface paths {
          * Actualiza un proveedor.
          * @description Responde 400 si el id de la ruta no coincide con el del cuerpo.
          */
-        put: operations["Catalogos_UpdateProveedor"];
+        put: operations["Proveedores_UpdateProveedor"];
         post?: never;
         /** Elimina un proveedor. */
-        delete: operations["Catalogos_DeleteProveedor"];
+        delete: operations["Proveedores_DeleteProveedor"];
         options?: never;
         head?: never;
         patch?: never;
@@ -373,6 +464,52 @@ export interface paths {
         post?: never;
         /** Elimina una SIM (SimDet). */
         delete: operations["Catalogos_DeleteSimDet"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/Catalogos/tiposdegasto": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Lista los tipos de gasto.
+         * @description Sin page, pageSize ni search devuelve el arreglo completo; con cualquiera de ellos responde un PagedResult.
+         */
+        get: operations["Catalogos_GetTiposDeGasto"];
+        put?: never;
+        /**
+         * Crea un tipo de gasto.
+         * @description Devuelve el registro creado.
+         */
+        post: operations["Catalogos_CreateTipoDeGasto"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/Catalogos/tiposdegasto/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Busca un tipo de gasto por id. */
+        get: operations["Catalogos_GetTipoDeGastoById"];
+        /**
+         * Actualiza un tipo de gasto.
+         * @description Responde 400 si el id de la ruta no coincide con el del cuerpo.
+         */
+        put: operations["Catalogos_UpdateTipoDeGasto"];
+        post?: never;
+        /** Elimina un tipo de gasto. */
+        delete: operations["Catalogos_DeleteTipoDeGasto"];
         options?: never;
         head?: never;
         patch?: never;
@@ -589,7 +726,7 @@ export interface paths {
         put?: never;
         /**
          * Crea una existencia.
-         * @description Devuelve el registro creado.
+         * @description Solo admin. Los ajustes manuales se registran en POST /api/Ajustes. Devuelve el registro creado.
          */
         post: operations["Existencias_Create"];
         delete?: never;
@@ -628,12 +765,61 @@ export interface paths {
         get?: never;
         /**
          * Actualiza una existencia.
-         * @description Responde 400 si la clave de la ruta no coincide con la del cuerpo.
+         * @description Solo admin. Los ajustes manuales se registran en POST /api/Ajustes. Responde 400 si la clave de la ruta no coincide con la del cuerpo.
          */
         put: operations["Existencias_Update"];
         post?: never;
-        /** Elimina una existencia. */
+        /**
+         * Elimina una existencia.
+         * @description Solo admin. Los ajustes manuales se registran en POST /api/Ajustes.
+         */
         delete: operations["Existencias_Delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/Gastos": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Lista los gastos.
+         * @description Sin page, pageSize, search ni ninguno de los filtros empresaId, udnId, tipoDeGastoId, metodoDePagoId, estatusGastoId, fechaDesde o fechaHasta devuelve el arreglo completo; con cualquiera de ellos responde un PagedResult.
+         */
+        get: operations["Gastos_GetAll"];
+        put?: never;
+        /**
+         * Registra un gasto.
+         * @description Devuelve el gasto registrado.
+         */
+        post: operations["Gastos_Create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/Gastos/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Busca un gasto por id. */
+        get: operations["Gastos_GetById"];
+        /**
+         * Actualiza un gasto.
+         * @description PUT de reemplazo: el cuerpo describe el registro completo. Responde 400 si el id de la ruta no coincide con el del cuerpo.
+         */
+        put: operations["Gastos_Update"];
+        post?: never;
+        /** Elimina un gasto. */
+        delete: operations["Gastos_Delete"];
         options?: never;
         head?: never;
         patch?: never;
@@ -694,7 +880,7 @@ export interface paths {
         put?: never;
         /**
          * Crea un registro del kardex.
-         * @description Devuelve el registro creado.
+         * @description Solo admin. Los ajustes manuales se registran en POST /api/Ajustes. Devuelve el registro creado.
          */
         post: operations["Kardex_Create"];
         delete?: never;
@@ -751,10 +937,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /**
-         * Busca un movimiento por id.
-         * @description Recibe la consulta en el cuerpo de la petición.
-         */
+        /** Busca un movimiento por id. */
         get: operations["MovimientosDeAlmacen_GetById"];
         put?: never;
         post?: never;
@@ -1215,6 +1398,26 @@ export interface components {
             /** Format: double */
             costoUnitario: number;
         };
+        CreateGastoCommand: {
+            /** Format: int32 */
+            empresaId: number;
+            /** Format: int32 */
+            udnId: number;
+            /** Format: int32 */
+            tipoDeGastoId: number;
+            /** Format: int32 */
+            metodoDePagoId: number;
+            /** Format: int32 */
+            estatusGastoId: number;
+            uuidGasto: string;
+            /** Format: double */
+            monto: number;
+            referenciaDocumento: string;
+            /** Format: date-time */
+            fecha: string;
+            rfcEmisor: string;
+            razonSocialEmisor: string;
+        };
         CreateKardexCommand: {
             /** Format: int32 */
             idEmpresa: number;
@@ -1245,6 +1448,12 @@ export interface components {
         CreateMarcaCommand: {
             descripcion: string;
             esActiva?: boolean | null;
+        };
+        CreateMaterialCommand: {
+            descripcion: string;
+        };
+        CreateMetodoDePagoCommand: {
+            descripcion: string;
         };
         CreateMovimientoDetalleCommand: {
             /** Format: int32 */
@@ -1324,6 +1533,9 @@ export interface components {
             /** Format: date-time */
             fechaRecepcion: string;
             estadoSim?: components["schemas"]["EnumSimDet"];
+        };
+        CreateTipoDeGastoCommand: {
+            descripcion: string;
         };
         CreateTipoTransaccionCommand: {
             descripcion: string;
@@ -1430,13 +1642,65 @@ export interface components {
             /** @description Los registros de esta pagina. */
             data: components["schemas"]["ExistenciaDto"][];
         };
-        GetAjusteByIdQuery: {
+        /**
+         * @description Espejo de los escalares de la entidad Gastos, sin campos de adorno.
+         *
+         *     No aplana las descripciones de TipoDeGasto, MetodoDePago, Estado ni
+         *     UnidadNegocio a proposito. Es la convencion de los documentos del repo
+         *     (CompraDto, MovimientoDto, ExistenciaDto), y ademas evita el defecto que
+         *     KL-15 documento: un DTO no expone nada que la entidad no guarde.
+         */
+        GastoDto: {
             /** Format: int32 */
             id: number;
+            /** Format: int32 */
+            empresaId: number;
+            /** Format: int32 */
+            udnId: number;
+            /** Format: int32 */
+            tipoDeGastoId: number;
+            uuidGasto: string;
+            /** Format: double */
+            monto: number;
+            referenciaDocumento: string;
+            /** Format: date-time */
+            fecha: string;
+            /** Format: int32 */
+            metodoDePagoId: number;
+            /** Format: int32 */
+            estatusGastoId: number;
+            rfcEmisor: string;
+            razonSocialEmisor: string;
         };
-        GetMovimientoByIdQuery: {
-            /** Format: int32 */
-            id: number;
+        /**
+         * @description Respuesta estandar de los GET paginados: la pagina de datos mas lo que el
+         *     cliente necesita para pintar el paginador. Existe para que todos los
+         *     endpoints devuelvan la misma forma en vez de un objeto anonimo distinto por
+         *     consulta. Ver KL-12.
+         */
+        GastoDtoPagedResult: {
+            /**
+             * Format: int32
+             * @description Total de registros que cumplen el filtro, sin paginar.
+             */
+            totalRecords: number;
+            /**
+             * Format: int32
+             * @description Pagina devuelta, base 1.
+             */
+            page: number;
+            /**
+             * Format: int32
+             * @description Tamano de pagina efectivo (ya topado por el servidor).
+             */
+            pageSize: number;
+            /**
+             * Format: int32
+             * @description Paginas totales. Devuelve 0 si el tamano de pagina no es valido.
+             */
+            readonly totalPages: number;
+            /** @description Los registros de esta pagina. */
+            data: components["schemas"]["GastoDto"][];
         };
         GetProductoProveedoresQuery: {
             /** Format: int32 */
@@ -1572,6 +1836,76 @@ export interface components {
             readonly totalPages: number;
             /** @description Los registros de esta pagina. */
             data: components["schemas"]["MarcaDto"][];
+        };
+        MaterialDto: {
+            /** Format: int32 */
+            id: number;
+            descripcion: string;
+        };
+        /**
+         * @description Respuesta estandar de los GET paginados: la pagina de datos mas lo que el
+         *     cliente necesita para pintar el paginador. Existe para que todos los
+         *     endpoints devuelvan la misma forma en vez de un objeto anonimo distinto por
+         *     consulta. Ver KL-12.
+         */
+        MaterialDtoPagedResult: {
+            /**
+             * Format: int32
+             * @description Total de registros que cumplen el filtro, sin paginar.
+             */
+            totalRecords: number;
+            /**
+             * Format: int32
+             * @description Pagina devuelta, base 1.
+             */
+            page: number;
+            /**
+             * Format: int32
+             * @description Tamano de pagina efectivo (ya topado por el servidor).
+             */
+            pageSize: number;
+            /**
+             * Format: int32
+             * @description Paginas totales. Devuelve 0 si el tamano de pagina no es valido.
+             */
+            readonly totalPages: number;
+            /** @description Los registros de esta pagina. */
+            data: components["schemas"]["MaterialDto"][];
+        };
+        MetodoDePagoDto: {
+            /** Format: int32 */
+            id: number;
+            descripcion: string;
+        };
+        /**
+         * @description Respuesta estandar de los GET paginados: la pagina de datos mas lo que el
+         *     cliente necesita para pintar el paginador. Existe para que todos los
+         *     endpoints devuelvan la misma forma en vez de un objeto anonimo distinto por
+         *     consulta. Ver KL-12.
+         */
+        MetodoDePagoDtoPagedResult: {
+            /**
+             * Format: int32
+             * @description Total de registros que cumplen el filtro, sin paginar.
+             */
+            totalRecords: number;
+            /**
+             * Format: int32
+             * @description Pagina devuelta, base 1.
+             */
+            page: number;
+            /**
+             * Format: int32
+             * @description Tamano de pagina efectivo (ya topado por el servidor).
+             */
+            pageSize: number;
+            /**
+             * Format: int32
+             * @description Paginas totales. Devuelve 0 si el tamano de pagina no es valido.
+             */
+            readonly totalPages: number;
+            /** @description Los registros de esta pagina. */
+            data: components["schemas"]["MetodoDePagoDto"][];
         };
         MovimientoDetalleDto: {
             /** Format: int32 */
@@ -1959,6 +2293,11 @@ export interface components {
              *     los errores que pasan por el middleware (409, 500 y algunos 400).
              */
             traceId?: string | null;
+            /**
+             * @description Codigo estable del error para que el cliente decida sin leer el texto. Hoy
+             *     solo lo trae el 409 por falta de existencia: "EXISTENCIA_INSUFICIENTE".
+             */
+            codigo?: string | null;
         };
         /** @description Resultado de un inicio de sesion correcto. Ver KL-28. */
         RespuestaDeLogin: {
@@ -2040,6 +2379,41 @@ export interface components {
             readonly totalPages: number;
             /** @description Los registros de esta pagina. */
             data: components["schemas"]["SimDetDto"][];
+        };
+        TipoDeGastoDto: {
+            /** Format: int32 */
+            id: number;
+            descripcion: string;
+        };
+        /**
+         * @description Respuesta estandar de los GET paginados: la pagina de datos mas lo que el
+         *     cliente necesita para pintar el paginador. Existe para que todos los
+         *     endpoints devuelvan la misma forma en vez de un objeto anonimo distinto por
+         *     consulta. Ver KL-12.
+         */
+        TipoDeGastoDtoPagedResult: {
+            /**
+             * Format: int32
+             * @description Total de registros que cumplen el filtro, sin paginar.
+             */
+            totalRecords: number;
+            /**
+             * Format: int32
+             * @description Pagina devuelta, base 1.
+             */
+            page: number;
+            /**
+             * Format: int32
+             * @description Tamano de pagina efectivo (ya topado por el servidor).
+             */
+            pageSize: number;
+            /**
+             * Format: int32
+             * @description Paginas totales. Devuelve 0 si el tamano de pagina no es valido.
+             */
+            readonly totalPages: number;
+            /** @description Los registros de esta pagina. */
+            data: components["schemas"]["TipoDeGastoDto"][];
         };
         TipoTransaccionDto: {
             /** Format: int32 */
@@ -2204,12 +2578,44 @@ export interface components {
             /** Format: double */
             costoUnitario?: number | null;
         };
+        UpdateGastoCommand: {
+            /** Format: int32 */
+            id: number;
+            /** Format: int32 */
+            empresaId: number | null;
+            /** Format: int32 */
+            udnId: number | null;
+            /** Format: int32 */
+            tipoDeGastoId: number | null;
+            /** Format: int32 */
+            metodoDePagoId: number | null;
+            /** Format: int32 */
+            estatusGastoId: number | null;
+            uuidGasto: string;
+            /** Format: double */
+            monto: number | null;
+            referenciaDocumento: string;
+            /** Format: date-time */
+            fecha: string | null;
+            rfcEmisor: string;
+            razonSocialEmisor: string;
+        };
         UpdateLineaCommand: {
             /** Format: int32 */
             id: number;
             descripcion: string;
         };
         UpdateMarcaCommand: {
+            /** Format: int32 */
+            id: number;
+            descripcion: string;
+        };
+        UpdateMaterialCommand: {
+            /** Format: int32 */
+            id: number;
+            descripcion: string;
+        };
+        UpdateMetodoDePagoCommand: {
             /** Format: int32 */
             id: number;
             descripcion: string;
@@ -2295,6 +2701,11 @@ export interface components {
             fechaEntrega?: string | null;
             /** Format: date-time */
             fechaBaja?: string | null;
+        };
+        UpdateTipoDeGastoCommand: {
+            /** Format: int32 */
+            id: number;
+            descripcion: string;
         };
         UpdateTipoTransaccionCommand: {
             /** Format: int32 */
@@ -2461,18 +2872,14 @@ export interface operations {
     };
     Ajustes_GetById: {
         parameters: {
-            query?: never;
+            query?: {
+                id?: number;
+            };
             header?: never;
             path?: never;
             cookie?: never;
         };
-        requestBody?: {
-            content: {
-                "application/json": components["schemas"]["GetAjusteByIdQuery"];
-                "text/json": components["schemas"]["GetAjusteByIdQuery"];
-                "application/*+json": components["schemas"]["GetAjusteByIdQuery"];
-            };
-        };
+        requestBody?: never;
         responses: {
             /** @description OK */
             200: {
@@ -3613,6 +4020,577 @@ export interface operations {
             };
         };
     };
+    Catalogos_GetMateriales: {
+        parameters: {
+            query?: {
+                /** @description Texto libre. Que columnas se miran lo decide cada endpoint. */
+                Search?: string;
+                /**
+                 * @description Pagina solicitada, base 1. Cualquier valor menor se trata como 1: acotar
+                 *     en vez de rechazar evita el 500 que devolvia SQL Server, porque page = 0
+                 *     producia un OFFSET negativo.
+                 */
+                Page?: number;
+                /**
+                 * @description Renglones por pagina. Nulo significa que el cliente no pidio ninguno y se
+                 *     usara el tamano por omision de la configuracion.
+                 */
+                PageSize?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MaterialDto"][] | components["schemas"]["MaterialDtoPagedResult"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/plain": components["schemas"]["ValidationProblemDetails"];
+                    "application/json": components["schemas"]["ValidationProblemDetails"];
+                    "text/json": components["schemas"]["ValidationProblemDetails"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/plain": components["schemas"]["RespuestaDeError"];
+                    "application/json": components["schemas"]["RespuestaDeError"];
+                    "text/json": components["schemas"]["RespuestaDeError"];
+                };
+            };
+        };
+    };
+    Catalogos_CreateMaterial: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["CreateMaterialCommand"];
+                "text/json": components["schemas"]["CreateMaterialCommand"];
+                "application/*+json": components["schemas"]["CreateMaterialCommand"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/plain": components["schemas"]["MaterialDto"];
+                    "application/json": components["schemas"]["MaterialDto"];
+                    "text/json": components["schemas"]["MaterialDto"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/plain": components["schemas"]["ValidationProblemDetails"];
+                    "application/json": components["schemas"]["ValidationProblemDetails"];
+                    "text/json": components["schemas"]["ValidationProblemDetails"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/plain": components["schemas"]["RespuestaDeError"];
+                    "application/json": components["schemas"]["RespuestaDeError"];
+                    "text/json": components["schemas"]["RespuestaDeError"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/plain": components["schemas"]["RespuestaDeError"];
+                    "application/json": components["schemas"]["RespuestaDeError"];
+                    "text/json": components["schemas"]["RespuestaDeError"];
+                };
+            };
+        };
+    };
+    Catalogos_UpdateMaterial: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["UpdateMaterialCommand"];
+                "text/json": components["schemas"]["UpdateMaterialCommand"];
+                "application/*+json": components["schemas"]["UpdateMaterialCommand"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/plain": components["schemas"]["RespuestaDeMensaje"];
+                    "application/json": components["schemas"]["RespuestaDeMensaje"];
+                    "text/json": components["schemas"]["RespuestaDeMensaje"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ValidationProblemDetails"] | components["schemas"]["RespuestaDeError"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/plain": components["schemas"]["RespuestaDeError"];
+                    "application/json": components["schemas"]["RespuestaDeError"];
+                    "text/json": components["schemas"]["RespuestaDeError"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/plain": components["schemas"]["RespuestaDeError"];
+                    "application/json": components["schemas"]["RespuestaDeError"];
+                    "text/json": components["schemas"]["RespuestaDeError"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/plain": components["schemas"]["RespuestaDeError"];
+                    "application/json": components["schemas"]["RespuestaDeError"];
+                    "text/json": components["schemas"]["RespuestaDeError"];
+                };
+            };
+        };
+    };
+    Catalogos_DeleteMaterial: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/plain": components["schemas"]["RespuestaDeMensaje"];
+                    "application/json": components["schemas"]["RespuestaDeMensaje"];
+                    "text/json": components["schemas"]["RespuestaDeMensaje"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/plain": components["schemas"]["ValidationProblemDetails"];
+                    "application/json": components["schemas"]["ValidationProblemDetails"];
+                    "text/json": components["schemas"]["ValidationProblemDetails"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/plain": components["schemas"]["RespuestaDeError"];
+                    "application/json": components["schemas"]["RespuestaDeError"];
+                    "text/json": components["schemas"]["RespuestaDeError"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/plain": components["schemas"]["RespuestaDeError"];
+                    "application/json": components["schemas"]["RespuestaDeError"];
+                    "text/json": components["schemas"]["RespuestaDeError"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/plain": components["schemas"]["RespuestaDeError"];
+                    "application/json": components["schemas"]["RespuestaDeError"];
+                    "text/json": components["schemas"]["RespuestaDeError"];
+                };
+            };
+        };
+    };
+    Catalogos_GetMetodosDePago: {
+        parameters: {
+            query?: {
+                /** @description Texto libre. Que columnas se miran lo decide cada endpoint. */
+                Search?: string;
+                /**
+                 * @description Pagina solicitada, base 1. Cualquier valor menor se trata como 1: acotar
+                 *     en vez de rechazar evita el 500 que devolvia SQL Server, porque page = 0
+                 *     producia un OFFSET negativo.
+                 */
+                Page?: number;
+                /**
+                 * @description Renglones por pagina. Nulo significa que el cliente no pidio ninguno y se
+                 *     usara el tamano por omision de la configuracion.
+                 */
+                PageSize?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MetodoDePagoDto"][] | components["schemas"]["MetodoDePagoDtoPagedResult"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/plain": components["schemas"]["ValidationProblemDetails"];
+                    "application/json": components["schemas"]["ValidationProblemDetails"];
+                    "text/json": components["schemas"]["ValidationProblemDetails"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/plain": components["schemas"]["RespuestaDeError"];
+                    "application/json": components["schemas"]["RespuestaDeError"];
+                    "text/json": components["schemas"]["RespuestaDeError"];
+                };
+            };
+        };
+    };
+    Catalogos_CreateMetodoDePago: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["CreateMetodoDePagoCommand"];
+                "text/json": components["schemas"]["CreateMetodoDePagoCommand"];
+                "application/*+json": components["schemas"]["CreateMetodoDePagoCommand"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/plain": components["schemas"]["MetodoDePagoDto"];
+                    "application/json": components["schemas"]["MetodoDePagoDto"];
+                    "text/json": components["schemas"]["MetodoDePagoDto"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/plain": components["schemas"]["ValidationProblemDetails"];
+                    "application/json": components["schemas"]["ValidationProblemDetails"];
+                    "text/json": components["schemas"]["ValidationProblemDetails"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/plain": components["schemas"]["RespuestaDeError"];
+                    "application/json": components["schemas"]["RespuestaDeError"];
+                    "text/json": components["schemas"]["RespuestaDeError"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/plain": components["schemas"]["RespuestaDeError"];
+                    "application/json": components["schemas"]["RespuestaDeError"];
+                    "text/json": components["schemas"]["RespuestaDeError"];
+                };
+            };
+        };
+    };
+    Catalogos_GetMetodoDePagoById: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/plain": components["schemas"]["MetodoDePagoDto"];
+                    "application/json": components["schemas"]["MetodoDePagoDto"];
+                    "text/json": components["schemas"]["MetodoDePagoDto"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/plain": components["schemas"]["ValidationProblemDetails"];
+                    "application/json": components["schemas"]["ValidationProblemDetails"];
+                    "text/json": components["schemas"]["ValidationProblemDetails"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/plain": components["schemas"]["RespuestaDeError"];
+                    "application/json": components["schemas"]["RespuestaDeError"];
+                    "text/json": components["schemas"]["RespuestaDeError"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/plain": components["schemas"]["RespuestaDeError"];
+                    "application/json": components["schemas"]["RespuestaDeError"];
+                    "text/json": components["schemas"]["RespuestaDeError"];
+                };
+            };
+        };
+    };
+    Catalogos_UpdateMetodoDePago: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["UpdateMetodoDePagoCommand"];
+                "text/json": components["schemas"]["UpdateMetodoDePagoCommand"];
+                "application/*+json": components["schemas"]["UpdateMetodoDePagoCommand"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/plain": components["schemas"]["RespuestaDeMensaje"];
+                    "application/json": components["schemas"]["RespuestaDeMensaje"];
+                    "text/json": components["schemas"]["RespuestaDeMensaje"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ValidationProblemDetails"] | components["schemas"]["RespuestaDeError"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/plain": components["schemas"]["RespuestaDeError"];
+                    "application/json": components["schemas"]["RespuestaDeError"];
+                    "text/json": components["schemas"]["RespuestaDeError"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/plain": components["schemas"]["RespuestaDeError"];
+                    "application/json": components["schemas"]["RespuestaDeError"];
+                    "text/json": components["schemas"]["RespuestaDeError"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/plain": components["schemas"]["RespuestaDeError"];
+                    "application/json": components["schemas"]["RespuestaDeError"];
+                    "text/json": components["schemas"]["RespuestaDeError"];
+                };
+            };
+        };
+    };
+    Catalogos_DeleteMetodoDePago: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/plain": components["schemas"]["RespuestaDeMensaje"];
+                    "application/json": components["schemas"]["RespuestaDeMensaje"];
+                    "text/json": components["schemas"]["RespuestaDeMensaje"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/plain": components["schemas"]["ValidationProblemDetails"];
+                    "application/json": components["schemas"]["ValidationProblemDetails"];
+                    "text/json": components["schemas"]["ValidationProblemDetails"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/plain": components["schemas"]["RespuestaDeError"];
+                    "application/json": components["schemas"]["RespuestaDeError"];
+                    "text/json": components["schemas"]["RespuestaDeError"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/plain": components["schemas"]["RespuestaDeError"];
+                    "application/json": components["schemas"]["RespuestaDeError"];
+                    "text/json": components["schemas"]["RespuestaDeError"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/plain": components["schemas"]["RespuestaDeError"];
+                    "application/json": components["schemas"]["RespuestaDeError"];
+                    "text/json": components["schemas"]["RespuestaDeError"];
+                };
+            };
+        };
+    };
     Catalogos_GetPresentaciones: {
         parameters: {
             query?: {
@@ -3870,7 +4848,7 @@ export interface operations {
             };
         };
     };
-    Catalogos_GetProveedores: {
+    Proveedores_GetProveedores: {
         parameters: {
             query?: {
                 /** @description Texto libre. Que columnas se miran lo decide cada endpoint. */
@@ -3926,7 +4904,7 @@ export interface operations {
             };
         };
     };
-    Catalogos_CreateProveedor: {
+    Proveedores_CreateProveedor: {
         parameters: {
             query?: never;
             header?: never;
@@ -3987,7 +4965,7 @@ export interface operations {
             };
         };
     };
-    Catalogos_UpdateProveedor: {
+    Proveedores_UpdateProveedor: {
         parameters: {
             query?: never;
             header?: never;
@@ -4059,7 +5037,7 @@ export interface operations {
             };
         };
     };
-    Catalogos_DeleteProveedor: {
+    Proveedores_DeleteProveedor: {
         parameters: {
             query?: never;
             header?: never;
@@ -4323,6 +5301,320 @@ export interface operations {
         };
     };
     Catalogos_DeleteSimDet: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/plain": components["schemas"]["RespuestaDeMensaje"];
+                    "application/json": components["schemas"]["RespuestaDeMensaje"];
+                    "text/json": components["schemas"]["RespuestaDeMensaje"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/plain": components["schemas"]["ValidationProblemDetails"];
+                    "application/json": components["schemas"]["ValidationProblemDetails"];
+                    "text/json": components["schemas"]["ValidationProblemDetails"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/plain": components["schemas"]["RespuestaDeError"];
+                    "application/json": components["schemas"]["RespuestaDeError"];
+                    "text/json": components["schemas"]["RespuestaDeError"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/plain": components["schemas"]["RespuestaDeError"];
+                    "application/json": components["schemas"]["RespuestaDeError"];
+                    "text/json": components["schemas"]["RespuestaDeError"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/plain": components["schemas"]["RespuestaDeError"];
+                    "application/json": components["schemas"]["RespuestaDeError"];
+                    "text/json": components["schemas"]["RespuestaDeError"];
+                };
+            };
+        };
+    };
+    Catalogos_GetTiposDeGasto: {
+        parameters: {
+            query?: {
+                /** @description Texto libre. Que columnas se miran lo decide cada endpoint. */
+                Search?: string;
+                /**
+                 * @description Pagina solicitada, base 1. Cualquier valor menor se trata como 1: acotar
+                 *     en vez de rechazar evita el 500 que devolvia SQL Server, porque page = 0
+                 *     producia un OFFSET negativo.
+                 */
+                Page?: number;
+                /**
+                 * @description Renglones por pagina. Nulo significa que el cliente no pidio ninguno y se
+                 *     usara el tamano por omision de la configuracion.
+                 */
+                PageSize?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TipoDeGastoDto"][] | components["schemas"]["TipoDeGastoDtoPagedResult"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/plain": components["schemas"]["ValidationProblemDetails"];
+                    "application/json": components["schemas"]["ValidationProblemDetails"];
+                    "text/json": components["schemas"]["ValidationProblemDetails"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/plain": components["schemas"]["RespuestaDeError"];
+                    "application/json": components["schemas"]["RespuestaDeError"];
+                    "text/json": components["schemas"]["RespuestaDeError"];
+                };
+            };
+        };
+    };
+    Catalogos_CreateTipoDeGasto: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["CreateTipoDeGastoCommand"];
+                "text/json": components["schemas"]["CreateTipoDeGastoCommand"];
+                "application/*+json": components["schemas"]["CreateTipoDeGastoCommand"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/plain": components["schemas"]["TipoDeGastoDto"];
+                    "application/json": components["schemas"]["TipoDeGastoDto"];
+                    "text/json": components["schemas"]["TipoDeGastoDto"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/plain": components["schemas"]["ValidationProblemDetails"];
+                    "application/json": components["schemas"]["ValidationProblemDetails"];
+                    "text/json": components["schemas"]["ValidationProblemDetails"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/plain": components["schemas"]["RespuestaDeError"];
+                    "application/json": components["schemas"]["RespuestaDeError"];
+                    "text/json": components["schemas"]["RespuestaDeError"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/plain": components["schemas"]["RespuestaDeError"];
+                    "application/json": components["schemas"]["RespuestaDeError"];
+                    "text/json": components["schemas"]["RespuestaDeError"];
+                };
+            };
+        };
+    };
+    Catalogos_GetTipoDeGastoById: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/plain": components["schemas"]["TipoDeGastoDto"];
+                    "application/json": components["schemas"]["TipoDeGastoDto"];
+                    "text/json": components["schemas"]["TipoDeGastoDto"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/plain": components["schemas"]["ValidationProblemDetails"];
+                    "application/json": components["schemas"]["ValidationProblemDetails"];
+                    "text/json": components["schemas"]["ValidationProblemDetails"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/plain": components["schemas"]["RespuestaDeError"];
+                    "application/json": components["schemas"]["RespuestaDeError"];
+                    "text/json": components["schemas"]["RespuestaDeError"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/plain": components["schemas"]["RespuestaDeError"];
+                    "application/json": components["schemas"]["RespuestaDeError"];
+                    "text/json": components["schemas"]["RespuestaDeError"];
+                };
+            };
+        };
+    };
+    Catalogos_UpdateTipoDeGasto: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["UpdateTipoDeGastoCommand"];
+                "text/json": components["schemas"]["UpdateTipoDeGastoCommand"];
+                "application/*+json": components["schemas"]["UpdateTipoDeGastoCommand"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/plain": components["schemas"]["RespuestaDeMensaje"];
+                    "application/json": components["schemas"]["RespuestaDeMensaje"];
+                    "text/json": components["schemas"]["RespuestaDeMensaje"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ValidationProblemDetails"] | components["schemas"]["RespuestaDeError"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/plain": components["schemas"]["RespuestaDeError"];
+                    "application/json": components["schemas"]["RespuestaDeError"];
+                    "text/json": components["schemas"]["RespuestaDeError"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/plain": components["schemas"]["RespuestaDeError"];
+                    "application/json": components["schemas"]["RespuestaDeError"];
+                    "text/json": components["schemas"]["RespuestaDeError"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/plain": components["schemas"]["RespuestaDeError"];
+                    "application/json": components["schemas"]["RespuestaDeError"];
+                    "text/json": components["schemas"]["RespuestaDeError"];
+                };
+            };
+        };
+    };
+    Catalogos_DeleteTipoDeGasto: {
         parameters: {
             query?: never;
             header?: never;
@@ -5722,6 +7014,327 @@ export interface operations {
             };
         };
     };
+    Gastos_GetAll: {
+        parameters: {
+            query?: {
+                TipoDeGastoId?: number;
+                MetodoDePagoId?: number;
+                EstatusGastoId?: number;
+                FechaDesde?: string;
+                FechaHasta?: string;
+                EmpresaId?: number;
+                UdnId?: number;
+                /** @description Texto libre. Que columnas se miran lo decide cada endpoint. */
+                Search?: string;
+                /**
+                 * @description Pagina solicitada, base 1. Cualquier valor menor se trata como 1: acotar
+                 *     en vez de rechazar evita el 500 que devolvia SQL Server, porque page = 0
+                 *     producia un OFFSET negativo.
+                 */
+                Page?: number;
+                /**
+                 * @description Renglones por pagina. Nulo significa que el cliente no pidio ninguno y se
+                 *     usara el tamano por omision de la configuracion.
+                 */
+                PageSize?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GastoDto"][] | components["schemas"]["GastoDtoPagedResult"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/plain": components["schemas"]["ValidationProblemDetails"];
+                    "application/json": components["schemas"]["ValidationProblemDetails"];
+                    "text/json": components["schemas"]["ValidationProblemDetails"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/plain": components["schemas"]["RespuestaDeError"];
+                    "application/json": components["schemas"]["RespuestaDeError"];
+                    "text/json": components["schemas"]["RespuestaDeError"];
+                };
+            };
+        };
+    };
+    Gastos_Create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["CreateGastoCommand"];
+                "text/json": components["schemas"]["CreateGastoCommand"];
+                "application/*+json": components["schemas"]["CreateGastoCommand"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/plain": components["schemas"]["GastoDto"];
+                    "application/json": components["schemas"]["GastoDto"];
+                    "text/json": components["schemas"]["GastoDto"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/plain": components["schemas"]["ValidationProblemDetails"];
+                    "application/json": components["schemas"]["ValidationProblemDetails"];
+                    "text/json": components["schemas"]["ValidationProblemDetails"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/plain": components["schemas"]["RespuestaDeError"];
+                    "application/json": components["schemas"]["RespuestaDeError"];
+                    "text/json": components["schemas"]["RespuestaDeError"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/plain": components["schemas"]["RespuestaDeError"];
+                    "application/json": components["schemas"]["RespuestaDeError"];
+                    "text/json": components["schemas"]["RespuestaDeError"];
+                };
+            };
+        };
+    };
+    Gastos_GetById: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/plain": components["schemas"]["GastoDto"];
+                    "application/json": components["schemas"]["GastoDto"];
+                    "text/json": components["schemas"]["GastoDto"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/plain": components["schemas"]["ValidationProblemDetails"];
+                    "application/json": components["schemas"]["ValidationProblemDetails"];
+                    "text/json": components["schemas"]["ValidationProblemDetails"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/plain": components["schemas"]["RespuestaDeError"];
+                    "application/json": components["schemas"]["RespuestaDeError"];
+                    "text/json": components["schemas"]["RespuestaDeError"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/plain": components["schemas"]["RespuestaDeError"];
+                    "application/json": components["schemas"]["RespuestaDeError"];
+                    "text/json": components["schemas"]["RespuestaDeError"];
+                };
+            };
+        };
+    };
+    Gastos_Update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["UpdateGastoCommand"];
+                "text/json": components["schemas"]["UpdateGastoCommand"];
+                "application/*+json": components["schemas"]["UpdateGastoCommand"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/plain": components["schemas"]["RespuestaDeMensaje"];
+                    "application/json": components["schemas"]["RespuestaDeMensaje"];
+                    "text/json": components["schemas"]["RespuestaDeMensaje"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ValidationProblemDetails"] | components["schemas"]["RespuestaDeError"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/plain": components["schemas"]["RespuestaDeError"];
+                    "application/json": components["schemas"]["RespuestaDeError"];
+                    "text/json": components["schemas"]["RespuestaDeError"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/plain": components["schemas"]["RespuestaDeError"];
+                    "application/json": components["schemas"]["RespuestaDeError"];
+                    "text/json": components["schemas"]["RespuestaDeError"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/plain": components["schemas"]["RespuestaDeError"];
+                    "application/json": components["schemas"]["RespuestaDeError"];
+                    "text/json": components["schemas"]["RespuestaDeError"];
+                };
+            };
+        };
+    };
+    Gastos_Delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/plain": components["schemas"]["RespuestaDeMensaje"];
+                    "application/json": components["schemas"]["RespuestaDeMensaje"];
+                    "text/json": components["schemas"]["RespuestaDeMensaje"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/plain": components["schemas"]["ValidationProblemDetails"];
+                    "application/json": components["schemas"]["ValidationProblemDetails"];
+                    "text/json": components["schemas"]["ValidationProblemDetails"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/plain": components["schemas"]["RespuestaDeError"];
+                    "application/json": components["schemas"]["RespuestaDeError"];
+                    "text/json": components["schemas"]["RespuestaDeError"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/plain": components["schemas"]["RespuestaDeError"];
+                    "application/json": components["schemas"]["RespuestaDeError"];
+                    "text/json": components["schemas"]["RespuestaDeError"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/plain": components["schemas"]["RespuestaDeError"];
+                    "application/json": components["schemas"]["RespuestaDeError"];
+                    "text/json": components["schemas"]["RespuestaDeError"];
+                };
+            };
+        };
+    };
     Importador_CreateImportador: {
         parameters: {
             query?: never;
@@ -6159,18 +7772,14 @@ export interface operations {
     };
     MovimientosDeAlmacen_GetById: {
         parameters: {
-            query?: never;
+            query?: {
+                id?: number;
+            };
             header?: never;
             path?: never;
             cookie?: never;
         };
-        requestBody?: {
-            content: {
-                "application/json": components["schemas"]["GetMovimientoByIdQuery"];
-                "text/json": components["schemas"]["GetMovimientoByIdQuery"];
-                "application/*+json": components["schemas"]["GetMovimientoByIdQuery"];
-            };
-        };
+        requestBody?: never;
         responses: {
             /** @description OK */
             200: {
