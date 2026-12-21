@@ -72,10 +72,12 @@ Consola de Amplify → tu app → *Hosting → Rewrites and redirects*. Agrega *
 | # | Source address | Target address | Type |
 |---|---|---|---|
 | 1 | `/api/<*>` | `https://<tu-function-url>/api/<*>` | `200 (Rewrite)` |
-| 2 | `/<*>` | `/index.html` | `200 (Rewrite)` |
+| 2 | La expresión regular de `amplify-rewrites.json` | `/index.html` | `200 (Rewrite)` |
 
 - Regla 1: reenvía las llamadas del BFF al Lambda (proxy inverso, mismo origen para el navegador).
 - Regla 2: hace que el routing de React (recargar `/productos`, etc.) devuelva siempre `index.html`.
+- Las reglas están en `amplify-rewrites.json`. Con `AMPLIFY_APP_ID` y `BFF_URL` definidas, `npm run amplify:rewrites` las muestra y `npm run amplify:rewrites -- --aplicar` las aplica (reemplaza todas las que haya en la consola).
+- Los encabezados de seguridad y de caché están en `customHttp.yml`.
 
 ## 4) Notas de sesión / cookies
 

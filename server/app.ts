@@ -88,6 +88,10 @@ export function createApp() {
     return sesion;
   };
 
+  app.get('/api/health', (_req, res) => {
+    res.set('Cache-Control', 'no-store').json({ ok: true });
+  });
+
   // ---------------- AUTH ----------------
   app.all('/api/auth', async (req, res) => {
     const action = String(req.query.action ?? '');

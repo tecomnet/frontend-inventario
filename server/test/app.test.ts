@@ -45,6 +45,17 @@ async function cookieDeSesion(token: string): Promise<string> {
   return cookie!.split(';')[0];
 }
 
+describe('health', () => {
+  it('responde 200 sin sesión y sin llamar a la API', async () => {
+    const res = await fetch(`${base}/api/health`);
+
+    expect(res.status).toBe(200);
+    expect(await res.json()).toEqual({ ok: true });
+    expect(res.headers.get('cache-control')).toBe('no-store');
+    expect(apiMock).not.toHaveBeenCalled();
+  });
+});
+
 describe('proxy /api/*', () => {
   it('responde 401 sin sesión y no llama a la API', async () => {
     const res = await fetch(`${base}/api/Productos`);
