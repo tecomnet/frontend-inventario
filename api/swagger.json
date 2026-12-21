@@ -57,7 +57,7 @@
           {
             "name": "Page",
             "in": "query",
-            "description": "Pagina solicitada, base 1. Cualquier valor menor se trata como 1: acotar\nen vez de rechazar evita el 500 que devolvia SQL Server, porque page = 0\nproducia un OFFSET negativo.",
+            "description": "Pagina solicitada, base 1. Cualquier valor menor se trata como 1: acotar\r\nen vez de rechazar evita el 500 que devolvia SQL Server, porque page = 0\r\nproducia un OFFSET negativo.",
             "schema": {
               "type": "integer",
               "format": "int32"
@@ -66,7 +66,7 @@
           {
             "name": "PageSize",
             "in": "query",
-            "description": "Renglones por pagina. Nulo significa que el cliente no pidio ninguno y se\nusara el tamano por omision de la configuracion.",
+            "description": "Renglones por pagina. Nulo significa que el cliente no pidio ninguno y se\r\nusara el tamano por omision de la configuracion.",
             "schema": {
               "type": "integer",
               "format": "int32"
@@ -252,27 +252,17 @@
           "Ajustes"
         ],
         "summary": "Busca un ajuste por id.",
-        "description": "Recibe la consulta en el cuerpo de la petición.",
         "operationId": "Ajustes_GetById",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/GetAjusteByIdQuery"
-              }
-            },
-            "text/json": {
-              "schema": {
-                "$ref": "#/components/schemas/GetAjusteByIdQuery"
-              }
-            },
-            "application/*+json": {
-              "schema": {
-                "$ref": "#/components/schemas/GetAjusteByIdQuery"
-              }
+        "parameters": [
+          {
+            "name": "id",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
             }
           }
-        },
+        ],
         "responses": {
           "200": {
             "description": "OK",
@@ -487,7 +477,7 @@
           {
             "name": "Page",
             "in": "query",
-            "description": "Pagina solicitada, base 1. Cualquier valor menor se trata como 1: acotar\nen vez de rechazar evita el 500 que devolvia SQL Server, porque page = 0\nproducia un OFFSET negativo.",
+            "description": "Pagina solicitada, base 1. Cualquier valor menor se trata como 1: acotar\r\nen vez de rechazar evita el 500 que devolvia SQL Server, porque page = 0\r\nproducia un OFFSET negativo.",
             "schema": {
               "type": "integer",
               "format": "int32"
@@ -496,7 +486,7 @@
           {
             "name": "PageSize",
             "in": "query",
-            "description": "Renglones por pagina. Nulo significa que el cliente no pidio ninguno y se\nusara el tamano por omision de la configuracion.",
+            "description": "Renglones por pagina. Nulo significa que el cliente no pidio ninguno y se\r\nusara el tamano por omision de la configuracion.",
             "schema": {
               "type": "integer",
               "format": "int32"
@@ -991,7 +981,7 @@
           {
             "name": "Page",
             "in": "query",
-            "description": "Pagina solicitada, base 1. Cualquier valor menor se trata como 1: acotar\nen vez de rechazar evita el 500 que devolvia SQL Server, porque page = 0\nproducia un OFFSET negativo.",
+            "description": "Pagina solicitada, base 1. Cualquier valor menor se trata como 1: acotar\r\nen vez de rechazar evita el 500 que devolvia SQL Server, porque page = 0\r\nproducia un OFFSET negativo.",
             "schema": {
               "type": "integer",
               "format": "int32"
@@ -1000,7 +990,7 @@
           {
             "name": "PageSize",
             "in": "query",
-            "description": "Renglones por pagina. Nulo significa que el cliente no pidio ninguno y se\nusara el tamano por omision de la configuracion.",
+            "description": "Renglones por pagina. Nulo significa que el cliente no pidio ninguno y se\r\nusara el tamano por omision de la configuracion.",
             "schema": {
               "type": "integer",
               "format": "int32"
@@ -1459,7 +1449,7 @@
           {
             "name": "Page",
             "in": "query",
-            "description": "Pagina solicitada, base 1. Cualquier valor menor se trata como 1: acotar\nen vez de rechazar evita el 500 que devolvia SQL Server, porque page = 0\nproducia un OFFSET negativo.",
+            "description": "Pagina solicitada, base 1. Cualquier valor menor se trata como 1: acotar\r\nen vez de rechazar evita el 500 que devolvia SQL Server, porque page = 0\r\nproducia un OFFSET negativo.",
             "schema": {
               "type": "integer",
               "format": "int32"
@@ -1468,7 +1458,7 @@
           {
             "name": "PageSize",
             "in": "query",
-            "description": "Renglones por pagina. Nulo significa que el cliente no pidio ninguno y se\nusara el tamano por omision de la configuracion.",
+            "description": "Renglones por pagina. Nulo significa que el cliente no pidio ninguno y se\r\nusara el tamano por omision de la configuracion.",
             "schema": {
               "type": "integer",
               "format": "int32"
@@ -1927,7 +1917,7 @@
           {
             "name": "Page",
             "in": "query",
-            "description": "Pagina solicitada, base 1. Cualquier valor menor se trata como 1: acotar\nen vez de rechazar evita el 500 que devolvia SQL Server, porque page = 0\nproducia un OFFSET negativo.",
+            "description": "Pagina solicitada, base 1. Cualquier valor menor se trata como 1: acotar\r\nen vez de rechazar evita el 500 que devolvia SQL Server, porque page = 0\r\nproducia un OFFSET negativo.",
             "schema": {
               "type": "integer",
               "format": "int32"
@@ -1936,7 +1926,7 @@
           {
             "name": "PageSize",
             "in": "query",
-            "description": "Renglones por pagina. Nulo significa que el cliente no pidio ninguno y se\nusara el tamano por omision de la configuracion.",
+            "description": "Renglones por pagina. Nulo significa que el cliente no pidio ninguno y se\r\nusara el tamano por omision de la configuracion.",
             "schema": {
               "type": "integer",
               "format": "int32"
@@ -2375,6 +2365,1043 @@
         }
       }
     },
+    "/api/Catalogos/materiales": {
+      "get": {
+        "tags": [
+          "Catalogos - Materiales"
+        ],
+        "summary": "Lista los materiales.",
+        "description": "Sin page, pageSize ni search devuelve el arreglo completo; con cualquiera de ellos responde un PagedResult.",
+        "operationId": "Catalogos_GetMateriales",
+        "parameters": [
+          {
+            "name": "Search",
+            "in": "query",
+            "description": "Texto libre. Que columnas se miran lo decide cada endpoint.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Page",
+            "in": "query",
+            "description": "Pagina solicitada, base 1. Cualquier valor menor se trata como 1: acotar\r\nen vez de rechazar evita el 500 que devolvia SQL Server, porque page = 0\r\nproducia un OFFSET negativo.",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "PageSize",
+            "in": "query",
+            "description": "Renglones por pagina. Nulo significa que el cliente no pidio ninguno y se\r\nusara el tamano por omision de la configuracion.",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/MaterialDto"
+                      }
+                    },
+                    {
+                      "$ref": "#/components/schemas/MaterialDtoPagedResult"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Catalogos - Materiales"
+        ],
+        "summary": "Crea un material.",
+        "description": "Devuelve el registro creado.",
+        "operationId": "Catalogos_CreateMaterial",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateMaterialCommand"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateMaterialCommand"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateMaterialCommand"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/MaterialDto"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MaterialDto"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MaterialDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Catalogos/materiales/{id}": {
+      "put": {
+        "tags": [
+          "Catalogos - Materiales"
+        ],
+        "summary": "Actualiza un material.",
+        "description": "Responde 400 si el id de la ruta no coincide con el del cuerpo.",
+        "operationId": "Catalogos_UpdateMaterial",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateMaterialCommand"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateMaterialCommand"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateMaterialCommand"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeMensaje"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeMensaje"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeMensaje"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/ValidationProblemDetails"
+                    },
+                    {
+                      "$ref": "#/components/schemas/RespuestaDeError"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Catalogos - Materiales"
+        ],
+        "summary": "Elimina un material.",
+        "description": "Responde 409 si algún producto usa el material; no se borra en cascada.",
+        "operationId": "Catalogos_DeleteMaterial",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeMensaje"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeMensaje"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeMensaje"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Catalogos/metodosdepago": {
+      "get": {
+        "tags": [
+          "Catalogos - Metodos de pago"
+        ],
+        "summary": "Lista los métodos de pago.",
+        "description": "Sin page, pageSize ni search devuelve el arreglo completo; con cualquiera de ellos responde un PagedResult.",
+        "operationId": "Catalogos_GetMetodosDePago",
+        "parameters": [
+          {
+            "name": "Search",
+            "in": "query",
+            "description": "Texto libre. Que columnas se miran lo decide cada endpoint.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Page",
+            "in": "query",
+            "description": "Pagina solicitada, base 1. Cualquier valor menor se trata como 1: acotar\r\nen vez de rechazar evita el 500 que devolvia SQL Server, porque page = 0\r\nproducia un OFFSET negativo.",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "PageSize",
+            "in": "query",
+            "description": "Renglones por pagina. Nulo significa que el cliente no pidio ninguno y se\r\nusara el tamano por omision de la configuracion.",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/MetodoDePagoDto"
+                      }
+                    },
+                    {
+                      "$ref": "#/components/schemas/MetodoDePagoDtoPagedResult"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Catalogos - Metodos de pago"
+        ],
+        "summary": "Crea un método de pago.",
+        "description": "Devuelve el registro creado.",
+        "operationId": "Catalogos_CreateMetodoDePago",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateMetodoDePagoCommand"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateMetodoDePagoCommand"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateMetodoDePagoCommand"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/MetodoDePagoDto"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MetodoDePagoDto"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MetodoDePagoDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Catalogos/metodosdepago/{id}": {
+      "get": {
+        "tags": [
+          "Catalogos - Metodos de pago"
+        ],
+        "summary": "Busca un método de pago por id.",
+        "operationId": "Catalogos_GetMetodoDePagoById",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/MetodoDePagoDto"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MetodoDePagoDto"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MetodoDePagoDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Catalogos - Metodos de pago"
+        ],
+        "summary": "Actualiza un método de pago.",
+        "description": "Responde 400 si el id de la ruta no coincide con el del cuerpo.",
+        "operationId": "Catalogos_UpdateMetodoDePago",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateMetodoDePagoCommand"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateMetodoDePagoCommand"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateMetodoDePagoCommand"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeMensaje"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeMensaje"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeMensaje"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/ValidationProblemDetails"
+                    },
+                    {
+                      "$ref": "#/components/schemas/RespuestaDeError"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Catalogos - Metodos de pago"
+        ],
+        "summary": "Elimina un método de pago.",
+        "operationId": "Catalogos_DeleteMetodoDePago",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeMensaje"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeMensaje"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeMensaje"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/Catalogos/presentaciones": {
       "get": {
         "tags": [
@@ -2395,7 +3422,7 @@
           {
             "name": "Page",
             "in": "query",
-            "description": "Pagina solicitada, base 1. Cualquier valor menor se trata como 1: acotar\nen vez de rechazar evita el 500 que devolvia SQL Server, porque page = 0\nproducia un OFFSET negativo.",
+            "description": "Pagina solicitada, base 1. Cualquier valor menor se trata como 1: acotar\r\nen vez de rechazar evita el 500 que devolvia SQL Server, porque page = 0\r\nproducia un OFFSET negativo.",
             "schema": {
               "type": "integer",
               "format": "int32"
@@ -2404,7 +3431,7 @@
           {
             "name": "PageSize",
             "in": "query",
-            "description": "Renglones por pagina. Nulo significa que el cliente no pidio ninguno y se\nusara el tamano por omision de la configuracion.",
+            "description": "Renglones por pagina. Nulo significa que el cliente no pidio ninguno y se\r\nusara el tamano por omision de la configuracion.",
             "schema": {
               "type": "integer",
               "format": "int32"
@@ -2850,7 +3877,7 @@
         ],
         "summary": "Lista los proveedores.",
         "description": "Sin page, pageSize ni search devuelve el arreglo completo; con cualquiera de ellos responde un PagedResult.",
-        "operationId": "Catalogos_GetProveedores",
+        "operationId": "Proveedores_GetProveedores",
         "parameters": [
           {
             "name": "Search",
@@ -2863,7 +3890,7 @@
           {
             "name": "Page",
             "in": "query",
-            "description": "Pagina solicitada, base 1. Cualquier valor menor se trata como 1: acotar\nen vez de rechazar evita el 500 que devolvia SQL Server, porque page = 0\nproducia un OFFSET negativo.",
+            "description": "Pagina solicitada, base 1. Cualquier valor menor se trata como 1: acotar\r\nen vez de rechazar evita el 500 que devolvia SQL Server, porque page = 0\r\nproducia un OFFSET negativo.",
             "schema": {
               "type": "integer",
               "format": "int32"
@@ -2872,7 +3899,7 @@
           {
             "name": "PageSize",
             "in": "query",
-            "description": "Renglones por pagina. Nulo significa que el cliente no pidio ninguno y se\nusara el tamano por omision de la configuracion.",
+            "description": "Renglones por pagina. Nulo significa que el cliente no pidio ninguno y se\r\nusara el tamano por omision de la configuracion.",
             "schema": {
               "type": "integer",
               "format": "int32"
@@ -2948,7 +3975,7 @@
         ],
         "summary": "Crea un proveedor.",
         "description": "Devuelve el registro creado.",
-        "operationId": "Catalogos_CreateProveedor",
+        "operationId": "Proveedores_CreateProveedor",
         "requestBody": {
           "content": {
             "application/json": {
@@ -3059,7 +4086,7 @@
         ],
         "summary": "Actualiza un proveedor.",
         "description": "Responde 400 si el id de la ruta no coincide con el del cuerpo.",
-        "operationId": "Catalogos_UpdateProveedor",
+        "operationId": "Proveedores_UpdateProveedor",
         "parameters": [
           {
             "name": "id",
@@ -3195,7 +4222,7 @@
           "Catalogos - Proveedores"
         ],
         "summary": "Elimina un proveedor.",
-        "operationId": "Catalogos_DeleteProveedor",
+        "operationId": "Proveedores_DeleteProveedor",
         "parameters": [
           {
             "name": "id",
@@ -3356,7 +4383,7 @@
           {
             "name": "Page",
             "in": "query",
-            "description": "Pagina solicitada, base 1. Cualquier valor menor se trata como 1: acotar\nen vez de rechazar evita el 500 que devolvia SQL Server, porque page = 0\nproducia un OFFSET negativo.",
+            "description": "Pagina solicitada, base 1. Cualquier valor menor se trata como 1: acotar\r\nen vez de rechazar evita el 500 que devolvia SQL Server, porque page = 0\r\nproducia un OFFSET negativo.",
             "schema": {
               "type": "integer",
               "format": "int32"
@@ -3365,7 +4392,7 @@
           {
             "name": "PageSize",
             "in": "query",
-            "description": "Renglones por pagina. Nulo significa que el cliente no pidio ninguno y se\nusara el tamano por omision de la configuracion.",
+            "description": "Renglones por pagina. Nulo significa que el cliente no pidio ninguno y se\r\nusara el tamano por omision de la configuracion.",
             "schema": {
               "type": "integer",
               "format": "int32"
@@ -3804,6 +4831,574 @@
         }
       }
     },
+    "/api/Catalogos/tiposdegasto": {
+      "get": {
+        "tags": [
+          "Catalogos - Tipos de gasto"
+        ],
+        "summary": "Lista los tipos de gasto.",
+        "description": "Sin page, pageSize ni search devuelve el arreglo completo; con cualquiera de ellos responde un PagedResult.",
+        "operationId": "Catalogos_GetTiposDeGasto",
+        "parameters": [
+          {
+            "name": "Search",
+            "in": "query",
+            "description": "Texto libre. Que columnas se miran lo decide cada endpoint.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Page",
+            "in": "query",
+            "description": "Pagina solicitada, base 1. Cualquier valor menor se trata como 1: acotar\r\nen vez de rechazar evita el 500 que devolvia SQL Server, porque page = 0\r\nproducia un OFFSET negativo.",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "PageSize",
+            "in": "query",
+            "description": "Renglones por pagina. Nulo significa que el cliente no pidio ninguno y se\r\nusara el tamano por omision de la configuracion.",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/TipoDeGastoDto"
+                      }
+                    },
+                    {
+                      "$ref": "#/components/schemas/TipoDeGastoDtoPagedResult"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Catalogos - Tipos de gasto"
+        ],
+        "summary": "Crea un tipo de gasto.",
+        "description": "Devuelve el registro creado.",
+        "operationId": "Catalogos_CreateTipoDeGasto",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateTipoDeGastoCommand"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateTipoDeGastoCommand"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateTipoDeGastoCommand"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/TipoDeGastoDto"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TipoDeGastoDto"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TipoDeGastoDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Catalogos/tiposdegasto/{id}": {
+      "get": {
+        "tags": [
+          "Catalogos - Tipos de gasto"
+        ],
+        "summary": "Busca un tipo de gasto por id.",
+        "operationId": "Catalogos_GetTipoDeGastoById",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/TipoDeGastoDto"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TipoDeGastoDto"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TipoDeGastoDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Catalogos - Tipos de gasto"
+        ],
+        "summary": "Actualiza un tipo de gasto.",
+        "description": "Responde 400 si el id de la ruta no coincide con el del cuerpo.",
+        "operationId": "Catalogos_UpdateTipoDeGasto",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateTipoDeGastoCommand"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateTipoDeGastoCommand"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateTipoDeGastoCommand"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeMensaje"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeMensaje"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeMensaje"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/ValidationProblemDetails"
+                    },
+                    {
+                      "$ref": "#/components/schemas/RespuestaDeError"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Catalogos - Tipos de gasto"
+        ],
+        "summary": "Elimina un tipo de gasto.",
+        "operationId": "Catalogos_DeleteTipoDeGasto",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeMensaje"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeMensaje"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeMensaje"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/Catalogos/tipostransaccion": {
       "get": {
         "tags": [
@@ -3824,7 +5419,7 @@
           {
             "name": "Page",
             "in": "query",
-            "description": "Pagina solicitada, base 1. Cualquier valor menor se trata como 1: acotar\nen vez de rechazar evita el 500 que devolvia SQL Server, porque page = 0\nproducia un OFFSET negativo.",
+            "description": "Pagina solicitada, base 1. Cualquier valor menor se trata como 1: acotar\r\nen vez de rechazar evita el 500 que devolvia SQL Server, porque page = 0\r\nproducia un OFFSET negativo.",
             "schema": {
               "type": "integer",
               "format": "int32"
@@ -3833,7 +5428,7 @@
           {
             "name": "PageSize",
             "in": "query",
-            "description": "Renglones por pagina. Nulo significa que el cliente no pidio ninguno y se\nusara el tamano por omision de la configuracion.",
+            "description": "Renglones por pagina. Nulo significa que el cliente no pidio ninguno y se\r\nusara el tamano por omision de la configuracion.",
             "schema": {
               "type": "integer",
               "format": "int32"
@@ -4292,7 +5887,7 @@
           {
             "name": "Page",
             "in": "query",
-            "description": "Pagina solicitada, base 1. Cualquier valor menor se trata como 1: acotar\nen vez de rechazar evita el 500 que devolvia SQL Server, porque page = 0\nproducia un OFFSET negativo.",
+            "description": "Pagina solicitada, base 1. Cualquier valor menor se trata como 1: acotar\r\nen vez de rechazar evita el 500 que devolvia SQL Server, porque page = 0\r\nproducia un OFFSET negativo.",
             "schema": {
               "type": "integer",
               "format": "int32"
@@ -4301,7 +5896,7 @@
           {
             "name": "PageSize",
             "in": "query",
-            "description": "Renglones por pagina. Nulo significa que el cliente no pidio ninguno y se\nusara el tamano por omision de la configuracion.",
+            "description": "Renglones por pagina. Nulo significa que el cliente no pidio ninguno y se\r\nusara el tamano por omision de la configuracion.",
             "schema": {
               "type": "integer",
               "format": "int32"
@@ -4760,7 +6355,7 @@
           {
             "name": "Page",
             "in": "query",
-            "description": "Pagina solicitada, base 1. Cualquier valor menor se trata como 1: acotar\nen vez de rechazar evita el 500 que devolvia SQL Server, porque page = 0\nproducia un OFFSET negativo.",
+            "description": "Pagina solicitada, base 1. Cualquier valor menor se trata como 1: acotar\r\nen vez de rechazar evita el 500 que devolvia SQL Server, porque page = 0\r\nproducia un OFFSET negativo.",
             "schema": {
               "type": "integer",
               "format": "int32"
@@ -4769,7 +6364,7 @@
           {
             "name": "PageSize",
             "in": "query",
-            "description": "Renglones por pagina. Nulo significa que el cliente no pidio ninguno y se\nusara el tamano por omision de la configuracion.",
+            "description": "Renglones por pagina. Nulo significa que el cliente no pidio ninguno y se\r\nusara el tamano por omision de la configuracion.",
             "schema": {
               "type": "integer",
               "format": "int32"
@@ -5244,7 +6839,7 @@
           {
             "name": "Page",
             "in": "query",
-            "description": "Pagina solicitada, base 1. Cualquier valor menor se trata como 1: acotar\nen vez de rechazar evita el 500 que devolvia SQL Server, porque page = 0\nproducia un OFFSET negativo.",
+            "description": "Pagina solicitada, base 1. Cualquier valor menor se trata como 1: acotar\r\nen vez de rechazar evita el 500 que devolvia SQL Server, porque page = 0\r\nproducia un OFFSET negativo.",
             "schema": {
               "type": "integer",
               "format": "int32"
@@ -5253,7 +6848,7 @@
           {
             "name": "PageSize",
             "in": "query",
-            "description": "Renglones por pagina. Nulo significa que el cliente no pidio ninguno y se\nusara el tamano por omision de la configuracion.",
+            "description": "Renglones por pagina. Nulo significa que el cliente no pidio ninguno y se\r\nusara el tamano por omision de la configuracion.",
             "schema": {
               "type": "integer",
               "format": "int32"
@@ -5692,7 +7287,7 @@
           {
             "name": "Page",
             "in": "query",
-            "description": "Pagina solicitada, base 1. Cualquier valor menor se trata como 1: acotar\nen vez de rechazar evita el 500 que devolvia SQL Server, porque page = 0\nproducia un OFFSET negativo.",
+            "description": "Pagina solicitada, base 1. Cualquier valor menor se trata como 1: acotar\r\nen vez de rechazar evita el 500 que devolvia SQL Server, porque page = 0\r\nproducia un OFFSET negativo.",
             "schema": {
               "type": "integer",
               "format": "int32"
@@ -5701,7 +7296,7 @@
           {
             "name": "PageSize",
             "in": "query",
-            "description": "Renglones por pagina. Nulo significa que el cliente no pidio ninguno y se\nusara el tamano por omision de la configuracion.",
+            "description": "Renglones por pagina. Nulo significa que el cliente no pidio ninguno y se\r\nusara el tamano por omision de la configuracion.",
             "schema": {
               "type": "integer",
               "format": "int32"
@@ -5776,7 +7371,7 @@
           "Existencias"
         ],
         "summary": "Crea una existencia.",
-        "description": "Devuelve el registro creado.",
+        "description": "Solo admin. Los ajustes manuales se registran en POST /api/Ajustes. Devuelve el registro creado.",
         "operationId": "Existencias_Create",
         "requestBody": {
           "content": {
@@ -6013,7 +7608,7 @@
           "Existencias"
         ],
         "summary": "Actualiza una existencia.",
-        "description": "Responde 400 si la clave de la ruta no coincide con la del cuerpo.",
+        "description": "Solo admin. Los ajustes manuales se registran en POST /api/Ajustes. Responde 400 si la clave de la ruta no coincide con la del cuerpo.",
         "operationId": "Existencias_Update",
         "parameters": [
           {
@@ -6160,6 +7755,7 @@
           "Existencias"
         ],
         "summary": "Elimina una existencia.",
+        "description": "Solo admin. Los ajustes manuales se registran en POST /api/Ajustes.",
         "operationId": "Existencias_Delete",
         "parameters": [
           {
@@ -6202,6 +7798,630 @@
         "responses": {
           "204": {
             "description": "No Content"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Gastos": {
+      "get": {
+        "tags": [
+          "Gastos"
+        ],
+        "summary": "Lista los gastos.",
+        "description": "Sin page, pageSize, search ni ninguno de los filtros empresaId, udnId, tipoDeGastoId, metodoDePagoId, estatusGastoId, fechaDesde o fechaHasta devuelve el arreglo completo; con cualquiera de ellos responde un PagedResult.",
+        "operationId": "Gastos_GetAll",
+        "parameters": [
+          {
+            "name": "TipoDeGastoId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "MetodoDePagoId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "EstatusGastoId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "FechaDesde",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "FechaHasta",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "EmpresaId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "UdnId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "Search",
+            "in": "query",
+            "description": "Texto libre. Que columnas se miran lo decide cada endpoint.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Page",
+            "in": "query",
+            "description": "Pagina solicitada, base 1. Cualquier valor menor se trata como 1: acotar\r\nen vez de rechazar evita el 500 que devolvia SQL Server, porque page = 0\r\nproducia un OFFSET negativo.",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "PageSize",
+            "in": "query",
+            "description": "Renglones por pagina. Nulo significa que el cliente no pidio ninguno y se\r\nusara el tamano por omision de la configuracion.",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/GastoDto"
+                      }
+                    },
+                    {
+                      "$ref": "#/components/schemas/GastoDtoPagedResult"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Gastos"
+        ],
+        "summary": "Registra un gasto.",
+        "description": "Devuelve el gasto registrado.",
+        "operationId": "Gastos_Create",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateGastoCommand"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateGastoCommand"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateGastoCommand"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/GastoDto"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GastoDto"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GastoDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Gastos/{id}": {
+      "get": {
+        "tags": [
+          "Gastos"
+        ],
+        "summary": "Busca un gasto por id.",
+        "operationId": "Gastos_GetById",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/GastoDto"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GastoDto"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GastoDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Gastos"
+        ],
+        "summary": "Actualiza un gasto.",
+        "description": "PUT de reemplazo: el cuerpo describe el registro completo. Responde 400 si el id de la ruta no coincide con el del cuerpo.",
+        "operationId": "Gastos_Update",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateGastoCommand"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateGastoCommand"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateGastoCommand"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeMensaje"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeMensaje"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeMensaje"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/ValidationProblemDetails"
+                    },
+                    {
+                      "$ref": "#/components/schemas/RespuestaDeError"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Gastos"
+        ],
+        "summary": "Elimina un gasto.",
+        "operationId": "Gastos_Delete",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeMensaje"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeMensaje"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDeMensaje"
+                }
+              }
+            }
           },
           "400": {
             "description": "Bad Request",
@@ -6600,7 +8820,7 @@
           {
             "name": "Page",
             "in": "query",
-            "description": "Pagina solicitada, base 1. Cualquier valor menor se trata como 1: acotar\nen vez de rechazar evita el 500 que devolvia SQL Server, porque page = 0\nproducia un OFFSET negativo.",
+            "description": "Pagina solicitada, base 1. Cualquier valor menor se trata como 1: acotar\r\nen vez de rechazar evita el 500 que devolvia SQL Server, porque page = 0\r\nproducia un OFFSET negativo.",
             "schema": {
               "type": "integer",
               "format": "int32"
@@ -6609,7 +8829,7 @@
           {
             "name": "PageSize",
             "in": "query",
-            "description": "Renglones por pagina. Nulo significa que el cliente no pidio ninguno y se\nusara el tamano por omision de la configuracion.",
+            "description": "Renglones por pagina. Nulo significa que el cliente no pidio ninguno y se\r\nusara el tamano por omision de la configuracion.",
             "schema": {
               "type": "integer",
               "format": "int32"
@@ -6684,7 +8904,7 @@
           "Kardex"
         ],
         "summary": "Crea un registro del kardex.",
-        "description": "Devuelve el registro creado.",
+        "description": "Solo admin. Los ajustes manuales se registran en POST /api/Ajustes. Devuelve el registro creado.",
         "operationId": "Kardex_Create",
         "requestBody": {
           "content": {
@@ -6942,7 +9162,7 @@
           {
             "name": "Page",
             "in": "query",
-            "description": "Pagina solicitada, base 1. Cualquier valor menor se trata como 1: acotar\nen vez de rechazar evita el 500 que devolvia SQL Server, porque page = 0\nproducia un OFFSET negativo.",
+            "description": "Pagina solicitada, base 1. Cualquier valor menor se trata como 1: acotar\r\nen vez de rechazar evita el 500 que devolvia SQL Server, porque page = 0\r\nproducia un OFFSET negativo.",
             "schema": {
               "type": "integer",
               "format": "int32"
@@ -6951,7 +9171,7 @@
           {
             "name": "PageSize",
             "in": "query",
-            "description": "Renglones por pagina. Nulo significa que el cliente no pidio ninguno y se\nusara el tamano por omision de la configuracion.",
+            "description": "Renglones por pagina. Nulo significa que el cliente no pidio ninguno y se\r\nusara el tamano por omision de la configuracion.",
             "schema": {
               "type": "integer",
               "format": "int32"
@@ -7137,27 +9357,17 @@
           "MovimientosDeAlmacen"
         ],
         "summary": "Busca un movimiento por id.",
-        "description": "Recibe la consulta en el cuerpo de la petición.",
         "operationId": "MovimientosDeAlmacen_GetById",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/GetMovimientoByIdQuery"
-              }
-            },
-            "text/json": {
-              "schema": {
-                "$ref": "#/components/schemas/GetMovimientoByIdQuery"
-              }
-            },
-            "application/*+json": {
-              "schema": {
-                "$ref": "#/components/schemas/GetMovimientoByIdQuery"
-              }
+        "parameters": [
+          {
+            "name": "id",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
             }
           }
-        },
+        ],
         "responses": {
           "200": {
             "description": "OK",
@@ -7472,7 +9682,7 @@
         "tags": [
           "Productos"
         ],
-        "summary": "Sin parametros devuelve el arreglo completo, igual que siempre, para no\nromper a quien ya consume este endpoint. En cuanto llega page, pageSize o\nsearch, responde un PagedResult con el total y la informacion de pagina.\nVer KL-12.",
+        "summary": "Sin parametros devuelve el arreglo completo, igual que siempre, para no\r\nromper a quien ya consume este endpoint. En cuanto llega page, pageSize o\r\nsearch, responde un PagedResult con el total y la informacion de pagina.\r\nVer KL-12.",
         "operationId": "Productos_GetAll",
         "parameters": [
           {
@@ -7486,7 +9696,7 @@
           {
             "name": "Page",
             "in": "query",
-            "description": "Pagina solicitada, base 1. Cualquier valor menor se trata como 1: acotar\nen vez de rechazar evita el 500 que devolvia SQL Server, porque page = 0\nproducia un OFFSET negativo.",
+            "description": "Pagina solicitada, base 1. Cualquier valor menor se trata como 1: acotar\r\nen vez de rechazar evita el 500 que devolvia SQL Server, porque page = 0\r\nproducia un OFFSET negativo.",
             "schema": {
               "type": "integer",
               "format": "int32"
@@ -7495,7 +9705,7 @@
           {
             "name": "PageSize",
             "in": "query",
-            "description": "Renglones por pagina. Nulo significa que el cliente no pidio ninguno y se\nusara el tamano por omision de la configuracion.",
+            "description": "Renglones por pagina. Nulo significa que el cliente no pidio ninguno y se\r\nusara el tamano por omision de la configuracion.",
             "schema": {
               "type": "integer",
               "format": "int32"
@@ -8037,7 +10247,7 @@
         "tags": [
           "Productos"
         ],
-        "summary": "Version paginada. A diferencia de POST proveedores, IdProducto es\nopcional: sin el se listan todas las relaciones, ya acotadas por la\npaginacion. Ver KL-12.",
+        "summary": "Version paginada. A diferencia de POST proveedores, IdProducto es\r\nopcional: sin el se listan todas las relaciones, ya acotadas por la\r\npaginacion. Ver KL-12.",
         "operationId": "Productos_GetProveedoresPaginados",
         "parameters": [
           {
@@ -8067,7 +10277,7 @@
           {
             "name": "Page",
             "in": "query",
-            "description": "Pagina solicitada, base 1. Cualquier valor menor se trata como 1: acotar\nen vez de rechazar evita el 500 que devolvia SQL Server, porque page = 0\nproducia un OFFSET negativo.",
+            "description": "Pagina solicitada, base 1. Cualquier valor menor se trata como 1: acotar\r\nen vez de rechazar evita el 500 que devolvia SQL Server, porque page = 0\r\nproducia un OFFSET negativo.",
             "schema": {
               "type": "integer",
               "format": "int32"
@@ -8076,7 +10286,7 @@
           {
             "name": "PageSize",
             "in": "query",
-            "description": "Renglones por pagina. Nulo significa que el cliente no pidio ninguno y se\nusara el tamano por omision de la configuracion.",
+            "description": "Renglones por pagina. Nulo significa que el cliente no pidio ninguno y se\r\nusara el tamano por omision de la configuracion.",
             "schema": {
               "type": "integer",
               "format": "int32"
@@ -8553,7 +10763,7 @@
           {
             "name": "Page",
             "in": "query",
-            "description": "Pagina solicitada, base 1. Cualquier valor menor se trata como 1: acotar\nen vez de rechazar evita el 500 que devolvia SQL Server, porque page = 0\nproducia un OFFSET negativo.",
+            "description": "Pagina solicitada, base 1. Cualquier valor menor se trata como 1: acotar\r\nen vez de rechazar evita el 500 que devolvia SQL Server, porque page = 0\r\nproducia un OFFSET negativo.",
             "schema": {
               "type": "integer",
               "format": "int32"
@@ -8562,7 +10772,7 @@
           {
             "name": "PageSize",
             "in": "query",
-            "description": "Renglones por pagina. Nulo significa que el cliente no pidio ninguno y se\nusara el tamano por omision de la configuracion.",
+            "description": "Renglones por pagina. Nulo significa que el cliente no pidio ninguno y se\r\nusara el tamano por omision de la configuracion.",
             "schema": {
               "type": "integer",
               "format": "int32"
@@ -9133,7 +11343,7 @@
           }
         },
         "additionalProperties": false,
-        "description": "Respuesta estandar de los GET paginados: la pagina de datos mas lo que el\ncliente necesita para pintar el paginador. Existe para que todos los\nendpoints devuelvan la misma forma en vez de un objeto anonimo distinto por\nconsulta. Ver KL-12."
+        "description": "Respuesta estandar de los GET paginados: la pagina de datos mas lo que el\r\ncliente necesita para pintar el paginador. Existe para que todos los\r\nendpoints devuelvan la misma forma en vez de un objeto anonimo distinto por\r\nconsulta. Ver KL-12."
       },
       "AlmacenDto": {
         "required": [
@@ -9210,7 +11420,7 @@
           }
         },
         "additionalProperties": false,
-        "description": "Respuesta estandar de los GET paginados: la pagina de datos mas lo que el\ncliente necesita para pintar el paginador. Existe para que todos los\nendpoints devuelvan la misma forma en vez de un objeto anonimo distinto por\nconsulta. Ver KL-12."
+        "description": "Respuesta estandar de los GET paginados: la pagina de datos mas lo que el\r\ncliente necesita para pintar el paginador. Existe para que todos los\r\nendpoints devuelvan la misma forma en vez de un objeto anonimo distinto por\r\nconsulta. Ver KL-12."
       },
       "CompraDetalleDto": {
         "required": [
@@ -9436,7 +11646,7 @@
           }
         },
         "additionalProperties": false,
-        "description": "Respuesta estandar de los GET paginados: la pagina de datos mas lo que el\ncliente necesita para pintar el paginador. Existe para que todos los\nendpoints devuelvan la misma forma en vez de un objeto anonimo distinto por\nconsulta. Ver KL-12."
+        "description": "Respuesta estandar de los GET paginados: la pagina de datos mas lo que el\r\ncliente necesita para pintar el paginador. Existe para que todos los\r\nendpoints devuelvan la misma forma en vez de un objeto anonimo distinto por\r\nconsulta. Ver KL-12."
       },
       "CreateAjusteDetalleCommand": {
         "required": [
@@ -9592,6 +11802,65 @@
         },
         "additionalProperties": false
       },
+      "CreateGastoCommand": {
+        "required": [
+          "empresaId",
+          "estatusGastoId",
+          "fecha",
+          "metodoDePagoId",
+          "monto",
+          "razonSocialEmisor",
+          "referenciaDocumento",
+          "rfcEmisor",
+          "tipoDeGastoId",
+          "udnId",
+          "uuidGasto"
+        ],
+        "type": "object",
+        "properties": {
+          "empresaId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "udnId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "tipoDeGastoId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "metodoDePagoId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "estatusGastoId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "uuidGasto": {
+            "type": "string"
+          },
+          "monto": {
+            "type": "number",
+            "format": "double"
+          },
+          "referenciaDocumento": {
+            "type": "string"
+          },
+          "fecha": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "rfcEmisor": {
+            "type": "string"
+          },
+          "razonSocialEmisor": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
       "CreateKardexCommand": {
         "required": [
           "cantidad",
@@ -9685,6 +11954,30 @@
           "esActiva": {
             "type": "boolean",
             "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "CreateMaterialCommand": {
+        "required": [
+          "descripcion"
+        ],
+        "type": "object",
+        "properties": {
+          "descripcion": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "CreateMetodoDePagoCommand": {
+        "required": [
+          "descripcion"
+        ],
+        "type": "object",
+        "properties": {
+          "descripcion": {
+            "type": "string"
           }
         },
         "additionalProperties": false
@@ -9935,6 +12228,18 @@
         },
         "additionalProperties": false
       },
+      "CreateTipoDeGastoCommand": {
+        "required": [
+          "descripcion"
+        ],
+        "type": "object",
+        "properties": {
+          "descripcion": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
       "CreateTipoTransaccionCommand": {
         "required": [
           "descripcion",
@@ -10054,7 +12359,7 @@
           }
         },
         "additionalProperties": false,
-        "description": "Respuesta estandar de los GET paginados: la pagina de datos mas lo que el\ncliente necesita para pintar el paginador. Existe para que todos los\nendpoints devuelvan la misma forma en vez de un objeto anonimo distinto por\nconsulta. Ver KL-12."
+        "description": "Respuesta estandar de los GET paginados: la pagina de datos mas lo que el\r\ncliente necesita para pintar el paginador. Existe para que todos los\r\nendpoints devuelvan la misma forma en vez de un objeto anonimo distinto por\r\nconsulta. Ver KL-12."
       },
       "EnumSimDet": {
         "enum": [
@@ -10155,33 +12460,114 @@
           }
         },
         "additionalProperties": false,
-        "description": "Respuesta estandar de los GET paginados: la pagina de datos mas lo que el\ncliente necesita para pintar el paginador. Existe para que todos los\nendpoints devuelvan la misma forma en vez de un objeto anonimo distinto por\nconsulta. Ver KL-12."
+        "description": "Respuesta estandar de los GET paginados: la pagina de datos mas lo que el\r\ncliente necesita para pintar el paginador. Existe para que todos los\r\nendpoints devuelvan la misma forma en vez de un objeto anonimo distinto por\r\nconsulta. Ver KL-12."
       },
-      "GetAjusteByIdQuery": {
+      "GastoDto": {
         "required": [
-          "id"
+          "empresaId",
+          "estatusGastoId",
+          "fecha",
+          "id",
+          "metodoDePagoId",
+          "monto",
+          "razonSocialEmisor",
+          "referenciaDocumento",
+          "rfcEmisor",
+          "tipoDeGastoId",
+          "udnId",
+          "uuidGasto"
         ],
         "type": "object",
         "properties": {
           "id": {
             "type": "integer",
             "format": "int32"
+          },
+          "empresaId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "udnId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "tipoDeGastoId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "uuidGasto": {
+            "type": "string"
+          },
+          "monto": {
+            "type": "number",
+            "format": "double"
+          },
+          "referenciaDocumento": {
+            "type": "string"
+          },
+          "fecha": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "metodoDePagoId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "estatusGastoId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "rfcEmisor": {
+            "type": "string"
+          },
+          "razonSocialEmisor": {
+            "type": "string"
           }
         },
-        "additionalProperties": false
+        "additionalProperties": false,
+        "description": "Espejo de los escalares de la entidad Gastos, sin campos de adorno.\r\n            \r\nNo aplana las descripciones de TipoDeGasto, MetodoDePago, Estado ni\r\nUnidadNegocio a proposito. Es la convencion de los documentos del repo\r\n(CompraDto, MovimientoDto, ExistenciaDto), y ademas evita el defecto que\r\nKL-15 documento: un DTO no expone nada que la entidad no guarde."
       },
-      "GetMovimientoByIdQuery": {
+      "GastoDtoPagedResult": {
         "required": [
-          "id"
+          "data",
+          "page",
+          "pageSize",
+          "totalPages",
+          "totalRecords"
         ],
         "type": "object",
         "properties": {
-          "id": {
+          "totalRecords": {
             "type": "integer",
+            "description": "Total de registros que cumplen el filtro, sin paginar.",
             "format": "int32"
+          },
+          "page": {
+            "type": "integer",
+            "description": "Pagina devuelta, base 1.",
+            "format": "int32"
+          },
+          "pageSize": {
+            "type": "integer",
+            "description": "Tamano de pagina efectivo (ya topado por el servidor).",
+            "format": "int32"
+          },
+          "totalPages": {
+            "type": "integer",
+            "description": "Paginas totales. Devuelve 0 si el tamano de pagina no es valido.",
+            "format": "int32",
+            "readOnly": true
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GastoDto"
+            },
+            "description": "Los registros de esta pagina."
           }
         },
-        "additionalProperties": false
+        "additionalProperties": false,
+        "description": "Respuesta estandar de los GET paginados: la pagina de datos mas lo que el\r\ncliente necesita para pintar el paginador. Existe para que todos los\r\nendpoints devuelvan la misma forma en vez de un objeto anonimo distinto por\r\nconsulta. Ver KL-12."
       },
       "GetProductoProveedoresQuery": {
         "required": [
@@ -10306,7 +12692,7 @@
           }
         },
         "additionalProperties": false,
-        "description": "Respuesta estandar de los GET paginados: la pagina de datos mas lo que el\ncliente necesita para pintar el paginador. Existe para que todos los\nendpoints devuelvan la misma forma en vez de un objeto anonimo distinto por\nconsulta. Ver KL-12."
+        "description": "Respuesta estandar de los GET paginados: la pagina de datos mas lo que el\r\ncliente necesita para pintar el paginador. Existe para que todos los\r\nendpoints devuelvan la misma forma en vez de un objeto anonimo distinto por\r\nconsulta. Ver KL-12."
       },
       "LineaDto": {
         "required": [
@@ -10369,7 +12755,7 @@
           }
         },
         "additionalProperties": false,
-        "description": "Respuesta estandar de los GET paginados: la pagina de datos mas lo que el\ncliente necesita para pintar el paginador. Existe para que todos los\nendpoints devuelvan la misma forma en vez de un objeto anonimo distinto por\nconsulta. Ver KL-12."
+        "description": "Respuesta estandar de los GET paginados: la pagina de datos mas lo que el\r\ncliente necesita para pintar el paginador. Existe para que todos los\r\nendpoints devuelvan la misma forma en vez de un objeto anonimo distinto por\r\nconsulta. Ver KL-12."
       },
       "LoginRequest": {
         "type": "object",
@@ -10444,7 +12830,125 @@
           }
         },
         "additionalProperties": false,
-        "description": "Respuesta estandar de los GET paginados: la pagina de datos mas lo que el\ncliente necesita para pintar el paginador. Existe para que todos los\nendpoints devuelvan la misma forma en vez de un objeto anonimo distinto por\nconsulta. Ver KL-12."
+        "description": "Respuesta estandar de los GET paginados: la pagina de datos mas lo que el\r\ncliente necesita para pintar el paginador. Existe para que todos los\r\nendpoints devuelvan la misma forma en vez de un objeto anonimo distinto por\r\nconsulta. Ver KL-12."
+      },
+      "MaterialDto": {
+        "required": [
+          "descripcion",
+          "id"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "descripcion": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "MaterialDtoPagedResult": {
+        "required": [
+          "data",
+          "page",
+          "pageSize",
+          "totalPages",
+          "totalRecords"
+        ],
+        "type": "object",
+        "properties": {
+          "totalRecords": {
+            "type": "integer",
+            "description": "Total de registros que cumplen el filtro, sin paginar.",
+            "format": "int32"
+          },
+          "page": {
+            "type": "integer",
+            "description": "Pagina devuelta, base 1.",
+            "format": "int32"
+          },
+          "pageSize": {
+            "type": "integer",
+            "description": "Tamano de pagina efectivo (ya topado por el servidor).",
+            "format": "int32"
+          },
+          "totalPages": {
+            "type": "integer",
+            "description": "Paginas totales. Devuelve 0 si el tamano de pagina no es valido.",
+            "format": "int32",
+            "readOnly": true
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MaterialDto"
+            },
+            "description": "Los registros de esta pagina."
+          }
+        },
+        "additionalProperties": false,
+        "description": "Respuesta estandar de los GET paginados: la pagina de datos mas lo que el\r\ncliente necesita para pintar el paginador. Existe para que todos los\r\nendpoints devuelvan la misma forma en vez de un objeto anonimo distinto por\r\nconsulta. Ver KL-12."
+      },
+      "MetodoDePagoDto": {
+        "required": [
+          "descripcion",
+          "id"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "descripcion": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "MetodoDePagoDtoPagedResult": {
+        "required": [
+          "data",
+          "page",
+          "pageSize",
+          "totalPages",
+          "totalRecords"
+        ],
+        "type": "object",
+        "properties": {
+          "totalRecords": {
+            "type": "integer",
+            "description": "Total de registros que cumplen el filtro, sin paginar.",
+            "format": "int32"
+          },
+          "page": {
+            "type": "integer",
+            "description": "Pagina devuelta, base 1.",
+            "format": "int32"
+          },
+          "pageSize": {
+            "type": "integer",
+            "description": "Tamano de pagina efectivo (ya topado por el servidor).",
+            "format": "int32"
+          },
+          "totalPages": {
+            "type": "integer",
+            "description": "Paginas totales. Devuelve 0 si el tamano de pagina no es valido.",
+            "format": "int32",
+            "readOnly": true
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MetodoDePagoDto"
+            },
+            "description": "Los registros de esta pagina."
+          }
+        },
+        "additionalProperties": false,
+        "description": "Respuesta estandar de los GET paginados: la pagina de datos mas lo que el\r\ncliente necesita para pintar el paginador. Existe para que todos los\r\nendpoints devuelvan la misma forma en vez de un objeto anonimo distinto por\r\nconsulta. Ver KL-12."
       },
       "MovimientoDetalleDto": {
         "required": [
@@ -10620,7 +13124,7 @@
           }
         },
         "additionalProperties": false,
-        "description": "Respuesta estandar de los GET paginados: la pagina de datos mas lo que el\ncliente necesita para pintar el paginador. Existe para que todos los\nendpoints devuelvan la misma forma en vez de un objeto anonimo distinto por\nconsulta. Ver KL-12."
+        "description": "Respuesta estandar de los GET paginados: la pagina de datos mas lo que el\r\ncliente necesita para pintar el paginador. Existe para que todos los\r\nendpoints devuelvan la misma forma en vez de un objeto anonimo distinto por\r\nconsulta. Ver KL-12."
       },
       "PresentacionDto": {
         "required": [
@@ -10683,7 +13187,7 @@
           }
         },
         "additionalProperties": false,
-        "description": "Respuesta estandar de los GET paginados: la pagina de datos mas lo que el\ncliente necesita para pintar el paginador. Existe para que todos los\nendpoints devuelvan la misma forma en vez de un objeto anonimo distinto por\nconsulta. Ver KL-12."
+        "description": "Respuesta estandar de los GET paginados: la pagina de datos mas lo que el\r\ncliente necesita para pintar el paginador. Existe para que todos los\r\nendpoints devuelvan la misma forma en vez de un objeto anonimo distinto por\r\nconsulta. Ver KL-12."
       },
       "ProductoDto": {
         "required": [
@@ -10809,7 +13313,7 @@
           }
         },
         "additionalProperties": false,
-        "description": "Respuesta estandar de los GET paginados: la pagina de datos mas lo que el\ncliente necesita para pintar el paginador. Existe para que todos los\nendpoints devuelvan la misma forma en vez de un objeto anonimo distinto por\nconsulta. Ver KL-12."
+        "description": "Respuesta estandar de los GET paginados: la pagina de datos mas lo que el\r\ncliente necesita para pintar el paginador. Existe para que todos los\r\nendpoints devuelvan la misma forma en vez de un objeto anonimo distinto por\r\nconsulta. Ver KL-12."
       },
       "ProductoProveedorDto": {
         "required": [
@@ -10884,7 +13388,7 @@
           }
         },
         "additionalProperties": false,
-        "description": "Respuesta estandar de los GET paginados: la pagina de datos mas lo que el\ncliente necesita para pintar el paginador. Existe para que todos los\nendpoints devuelvan la misma forma en vez de un objeto anonimo distinto por\nconsulta. Ver KL-12."
+        "description": "Respuesta estandar de los GET paginados: la pagina de datos mas lo que el\r\ncliente necesita para pintar el paginador. Existe para que todos los\r\nendpoints devuelvan la misma forma en vez de un objeto anonimo distinto por\r\nconsulta. Ver KL-12."
       },
       "ProveedorDto": {
         "required": [
@@ -10958,7 +13462,7 @@
           }
         },
         "additionalProperties": false,
-        "description": "Respuesta estandar de los GET paginados: la pagina de datos mas lo que el\ncliente necesita para pintar el paginador. Existe para que todos los\nendpoints devuelvan la misma forma en vez de un objeto anonimo distinto por\nconsulta. Ver KL-12."
+        "description": "Respuesta estandar de los GET paginados: la pagina de datos mas lo que el\r\ncliente necesita para pintar el paginador. Existe para que todos los\r\nendpoints devuelvan la misma forma en vez de un objeto anonimo distinto por\r\nconsulta. Ver KL-12."
       },
       "RecepcionDetalleDto": {
         "required": [
@@ -11133,7 +13637,7 @@
           }
         },
         "additionalProperties": false,
-        "description": "Respuesta estandar de los GET paginados: la pagina de datos mas lo que el\ncliente necesita para pintar el paginador. Existe para que todos los\nendpoints devuelvan la misma forma en vez de un objeto anonimo distinto por\nconsulta. Ver KL-12."
+        "description": "Respuesta estandar de los GET paginados: la pagina de datos mas lo que el\r\ncliente necesita para pintar el paginador. Existe para que todos los\r\nendpoints devuelvan la misma forma en vez de un objeto anonimo distinto por\r\nconsulta. Ver KL-12."
       },
       "RegistrarAjusteCommand": {
         "required": [
@@ -11334,7 +13838,12 @@
           },
           "traceId": {
             "type": "string",
-            "description": "Identificador de la peticion para buscarla en los logs. Solo lo incluyen\nlos errores que pasan por el middleware (409, 500 y algunos 400).",
+            "description": "Identificador de la peticion para buscarla en los logs. Solo lo incluyen\r\nlos errores que pasan por el middleware (409, 500 y algunos 400).",
+            "nullable": true
+          },
+          "codigo": {
+            "type": "string",
+            "description": "Codigo estable del error para que el cliente decida sin leer el texto. Hoy\r\nsolo lo trae el 409 por falta de existencia: \"EXISTENCIA_INSUFICIENTE\".",
             "nullable": true
           }
         },
@@ -11367,7 +13876,7 @@
           }
         },
         "additionalProperties": false,
-        "description": "Confirmacion de una operacion que no devuelve el registro afectado, como\nactualizar o eliminar un catalogo. Ver KL-28."
+        "description": "Confirmacion de una operacion que no devuelve el registro afectado, como\r\nactualizar o eliminar un catalogo. Ver KL-28."
       },
       "ResultadoImportacionDto": {
         "required": [
@@ -11540,7 +14049,66 @@
           }
         },
         "additionalProperties": false,
-        "description": "Respuesta estandar de los GET paginados: la pagina de datos mas lo que el\ncliente necesita para pintar el paginador. Existe para que todos los\nendpoints devuelvan la misma forma en vez de un objeto anonimo distinto por\nconsulta. Ver KL-12."
+        "description": "Respuesta estandar de los GET paginados: la pagina de datos mas lo que el\r\ncliente necesita para pintar el paginador. Existe para que todos los\r\nendpoints devuelvan la misma forma en vez de un objeto anonimo distinto por\r\nconsulta. Ver KL-12."
+      },
+      "TipoDeGastoDto": {
+        "required": [
+          "descripcion",
+          "id"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "descripcion": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "TipoDeGastoDtoPagedResult": {
+        "required": [
+          "data",
+          "page",
+          "pageSize",
+          "totalPages",
+          "totalRecords"
+        ],
+        "type": "object",
+        "properties": {
+          "totalRecords": {
+            "type": "integer",
+            "description": "Total de registros que cumplen el filtro, sin paginar.",
+            "format": "int32"
+          },
+          "page": {
+            "type": "integer",
+            "description": "Pagina devuelta, base 1.",
+            "format": "int32"
+          },
+          "pageSize": {
+            "type": "integer",
+            "description": "Tamano de pagina efectivo (ya topado por el servidor).",
+            "format": "int32"
+          },
+          "totalPages": {
+            "type": "integer",
+            "description": "Paginas totales. Devuelve 0 si el tamano de pagina no es valido.",
+            "format": "int32",
+            "readOnly": true
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TipoDeGastoDto"
+            },
+            "description": "Los registros de esta pagina."
+          }
+        },
+        "additionalProperties": false,
+        "description": "Respuesta estandar de los GET paginados: la pagina de datos mas lo que el\r\ncliente necesita para pintar el paginador. Existe para que todos los\r\nendpoints devuelvan la misma forma en vez de un objeto anonimo distinto por\r\nconsulta. Ver KL-12."
       },
       "TipoTransaccionDto": {
         "required": [
@@ -11604,7 +14172,7 @@
           }
         },
         "additionalProperties": false,
-        "description": "Respuesta estandar de los GET paginados: la pagina de datos mas lo que el\ncliente necesita para pintar el paginador. Existe para que todos los\nendpoints devuelvan la misma forma en vez de un objeto anonimo distinto por\nconsulta. Ver KL-12."
+        "description": "Respuesta estandar de los GET paginados: la pagina de datos mas lo que el\r\ncliente necesita para pintar el paginador. Existe para que todos los\r\nendpoints devuelvan la misma forma en vez de un objeto anonimo distinto por\r\nconsulta. Ver KL-12."
       },
       "UnidadMedidaDto": {
         "required": [
@@ -11667,7 +14235,7 @@
           }
         },
         "additionalProperties": false,
-        "description": "Respuesta estandar de los GET paginados: la pagina de datos mas lo que el\ncliente necesita para pintar el paginador. Existe para que todos los\nendpoints devuelvan la misma forma en vez de un objeto anonimo distinto por\nconsulta. Ver KL-12."
+        "description": "Respuesta estandar de los GET paginados: la pagina de datos mas lo que el\r\ncliente necesita para pintar el paginador. Existe para que todos los\r\nendpoints devuelvan la misma forma en vez de un objeto anonimo distinto por\r\nconsulta. Ver KL-12."
       },
       "UnidadNegocioDto": {
         "required": [
@@ -11735,7 +14303,7 @@
           }
         },
         "additionalProperties": false,
-        "description": "Respuesta estandar de los GET paginados: la pagina de datos mas lo que el\ncliente necesita para pintar el paginador. Existe para que todos los\nendpoints devuelvan la misma forma en vez de un objeto anonimo distinto por\nconsulta. Ver KL-12."
+        "description": "Respuesta estandar de los GET paginados: la pagina de datos mas lo que el\r\ncliente necesita para pintar el paginador. Existe para que todos los\r\nendpoints devuelvan la misma forma en vez de un objeto anonimo distinto por\r\nconsulta. Ver KL-12."
       },
       "UpdateAlmacenCommand": {
         "required": [
@@ -11906,6 +14474,77 @@
         },
         "additionalProperties": false
       },
+      "UpdateGastoCommand": {
+        "required": [
+          "empresaId",
+          "estatusGastoId",
+          "fecha",
+          "id",
+          "metodoDePagoId",
+          "monto",
+          "razonSocialEmisor",
+          "referenciaDocumento",
+          "rfcEmisor",
+          "tipoDeGastoId",
+          "udnId",
+          "uuidGasto"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "empresaId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "udnId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "tipoDeGastoId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "metodoDePagoId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "estatusGastoId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "uuidGasto": {
+            "type": "string"
+          },
+          "monto": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "referenciaDocumento": {
+            "type": "string"
+          },
+          "fecha": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "rfcEmisor": {
+            "type": "string"
+          },
+          "razonSocialEmisor": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
       "UpdateLineaCommand": {
         "required": [
           "descripcion",
@@ -11924,6 +14563,40 @@
         "additionalProperties": false
       },
       "UpdateMarcaCommand": {
+        "required": [
+          "descripcion",
+          "id"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "descripcion": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "UpdateMaterialCommand": {
+        "required": [
+          "descripcion",
+          "id"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "descripcion": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "UpdateMetodoDePagoCommand": {
         "required": [
           "descripcion",
           "id"
@@ -12192,6 +14865,23 @@
         },
         "additionalProperties": false
       },
+      "UpdateTipoDeGastoCommand": {
+        "required": [
+          "descripcion",
+          "id"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "descripcion": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
       "UpdateTipoTransaccionCommand": {
         "required": [
           "descripcion",
@@ -12309,6 +14999,16 @@
   "security": [
     {
       "Bearer": []
+    }
+  ],
+  "tags": [
+    {
+      "name": "Gastos",
+      "description": "Gastos tiene controlador propio y no una seccion mas en CatalogosController\r\nporque no es un catalogo: es un documento con once campos y cuatro llaves\r\nforaneas, del mismo tipo que Compras o Recepciones. Sus dos catalogos\r\n—TipoDeGasto y MetodoDePago— si viven en CatalogosController."
+    },
+    {
+      "name": "Catalogos - Proveedores",
+      "description": "Catalogo de proveedores. Conserva las rutas /api/Catalogos/proveedores, pero\r\nvive fuera de CatalogosController porque su lectura admite al rol proyectos\r\n(KL-94) y el resto de los catalogos no: en CatalogosController la politica\r\nReadOnly de la clase se sumaria a cualquier atributo del metodo."
     }
   ]
 }

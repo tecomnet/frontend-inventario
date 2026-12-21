@@ -3,6 +3,7 @@
 import { useRef, useState } from 'react';
 import AppLayout from '../components/AppLayout';
 import SinPermiso from '../components/SinPermiso';
+import { SelectCatalogo } from '../components/SelectCatalogo';
 import { useUI } from '../context/UIContext';
 import { usePermisos } from '../hooks/usePermisos';
 import { API, sendForm } from '../lib/api';
@@ -14,7 +15,7 @@ export default function Importador() {
   const fileRef = useRef<HTMLInputElement>(null);
   const [fileName, setFileName] = useState('');
   const [dragging, setDragging] = useState(false);
-  const [material, setMaterial] = useState('');
+  const [material, setMaterial] = useState<number | null>(null);  
   const [tipo, setTipo] = useState('');
   const [lote, setLote] = useState('');
   const [fecha, setFecha] = useState('');
@@ -32,7 +33,7 @@ export default function Importador() {
     if (!archivo) { notify('Falta archivo'); return; }
     const form = new FormData();
     form.append('archivo', archivo);
-    form.append('material', material);
+    form.append('material', String(material ?? ''));
     form.append('tipo', tipo);
     form.append('loteTecomnet', lote);
     form.append('dtFechaCompra', fecha);
@@ -77,7 +78,7 @@ export default function Importador() {
 
         <div className="form-grid">
           <div className="form-group"><label htmlFor="importador-material">Material</label>
-            <input id="importador-material" type="number" value={material} onChange={(e) => setMaterial(e.target.value)} /></div>
+            <SelectCatalogo id="importador-material" catalogo="materiales" value={material} onChange={setMaterial} /></div>
           <div className="form-group"><label htmlFor="importador-tipo">Tipo</label>
             <input id="importador-tipo" type="number" value={tipo} onChange={(e) => setTipo(e.target.value)} /></div>
           <div className="form-group"><label htmlFor="importador-lote">Lote</label>
