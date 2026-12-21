@@ -19,6 +19,7 @@
     "gen:api": "node scripts/gen-api.mjs",
     "gen:api:fetch": "node scripts/gen-api.mjs --fetch",
     "preview": "vite preview",
+    "amplify:rewrites": "node scripts/aplicar-rewrites.mjs",
     "prepare": "node -e \"try{require('child_process').execSync('git config core.hooksPath .githooks',{stdio:'ignore'})}catch{}\""
   },
   "dependencies": {

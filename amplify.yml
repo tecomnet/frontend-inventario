@@ -29,7 +29,7 @@ frontend:
 # IMPORTANTE (SPA + BFF):
 # 1) El front (dist) lo sirve Amplify Hosting. Para que el routing de react-router
 #    funcione en recargas de página, agrega en Amplify → Rewrites and redirects:
-#       Source: /<*>   Target: /index.html   Type: 200 (Rewrite)   (excluye /api/<*>)
+#       Las reglas están en amplify-rewrites.json (ver DEPLOY.md, sección 3)
 # 2) El BFF (carpeta server/) NO corre en Amplify Hosting (es estático). Despliega
 #    server/lambda.ts como función Lambda y enruta /api/* hacia ella:
 #       Lambda + Function URL y un Rewrite en Amplify:
