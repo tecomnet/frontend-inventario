@@ -45,6 +45,8 @@ export type CreateCompraDetalle = Schemas['CreateCompraDetalleCommand'];
 export type CreateMovimiento = Schemas['RegistrarMovimientoCommand'];
 export type UpdateMovimiento = Schemas['UpdateMovimientoCommand'];
 export type CreateMovimientoDetalle = Schemas['CreateMovimientoDetalleCommand'];
+export type CreateGasto = Schemas['CreateGastoCommand'];
+export type UpdateGasto = Schemas['UpdateGastoCommand'];
 
 // ---------------- Respuestas (generadas) ----------------
 // Fechas: DateTime de .NET, llegan como string ISO.
@@ -77,6 +79,7 @@ export type Recepcion = Schemas['RecepcionDto'];
 export type Ajuste = Schemas['AjusteDto']
 export type Compra = Schemas['CompraDto']
 export type Movimiento = Schemas['MovimientoDto']
+export type Gasto = Schemas['GastoDto'];
 export type TipoTransaccion = Schemas['TipoTransaccionDto'];
 /** Marcas, Presentaciones y Unidades de Medida comparten la misma forma. */
 export type CatalogoDescripcion = Schemas['MarcaDto'];

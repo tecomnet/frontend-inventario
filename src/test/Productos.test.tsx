@@ -36,8 +36,9 @@ function simularFetch() {
     const method = init?.method ?? 'GET';
     llamadas.push({ url, method, body: init?.body ? JSON.parse(String(init.body)) : undefined });
     if (method !== 'GET') return respuestaEscritura();
-    const data = url.startsWith('/api/Productos?') ? [producto] : [];
-    return json(200, { data, totalRecords: data.length, page: 1, pageSize: 10 });
+    const data = url.startsWith('/api/Productos?') ? [producto]
+      : url.startsWith('/api/Catalogos/materiales?') ? [{ id: 9, descripcion: 'Plástico' }] : [];
+return json(200, { data, totalRecords: data.length, page: 1, pageSize: 10 });
   }));
 }
 
@@ -93,6 +94,20 @@ describe('Productos', () => {
         iva: 0, ieps: 0, esActivo: true,
       },
     }]);
+  });
+
+  
+  it('elige el material por nombre y manda su id', async () => {
+    const user = userEvent.setup();
+    renderProductos();
+
+    await user.click(await screen.findByRole('button', { name: /Nuevo producto/ }));
+    await screen.findByRole('option', { name: 'Plástico' });
+    await user.selectOptions(screen.getByLabelText('Material'), 'Plástico');
+    await user.click(screen.getByRole('button', { name: 'Guardar' }));
+
+    await waitFor(() => expect(notify).toHaveBeenCalledWith('Producto creado.', 'success'));
+    expect(escrituras()[0].body).toMatchObject({ materialId: 9 });
   });
 
   it('edita un producto con PUT y conserva sus catálogos', async () => {

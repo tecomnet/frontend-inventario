@@ -10,9 +10,12 @@ const URLS = {
   empresas: `${API}/Catalogos/empresas`,
   udn: `${API}/Catalogos/unidadesnegocio`,
   almacenes: `${API}/Catalogos/almacenes`,
+  tiposDeGasto: `${API}/Catalogos/tiposdegasto`,
+  metodosDePago: `${API}/Catalogos/metodosdepago`,
   productos: `${API}/Productos`,
   proveedores: `${API}/Catalogos/proveedores`,
   tiposTransaccion: `${API}/Catalogos/tipostransaccion`,
+  materiales: `${API}/Catalogos/materiales`,
 };
 
 interface Opcion { id: number; descripcion: string; empresaId?: number; udnId?: number }

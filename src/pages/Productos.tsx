@@ -47,7 +47,6 @@ export default function Productos() {
     setForm((f) => ({ ...f, [k]: v }));
     errores.limpiar(k);
   };
-  const num = (v: string) => Number(v) || 0;
 
   const guardar = async (ev: React.FormEvent) => {
     ev.preventDefault();
@@ -163,8 +162,8 @@ export default function Productos() {
                 <div className="form-group"><label htmlFor="producto-unidad">Unidad de medida</label>
                   <SelectCatalogo id="producto-unidad" catalogo="unidades" value={form.unidadMedidaId} onChange={(id) => set('unidadMedidaId', id ?? 0)} invalido={!!errores.de('unidadMedidaId')} required />
                   <CampoError mensajes={errores.de('unidadMedidaId')} /></div>
-                <div className="form-group"><label htmlFor="producto-material">Material Id</label>
-                  <input id="producto-material" aria-invalid={!!errores.de('materialId')} type="number" min={0} step={1} value={form.materialId ?? 0} onChange={(e) => set('materialId', num(e.target.value))} required />
+                <div className="form-group"><label htmlFor="producto-material">Material</label>
+                  <SelectCatalogo id="producto-material" catalogo="materiales" value={form.materialId} onChange={(id) => set('materialId', id ?? 0)} invalido={!!errores.de('materialId')} required />
                   <CampoError mensajes={errores.de('materialId')} /></div>
                 <div className="form-group"><label htmlFor="producto-iva">IVA</label>
                   <input id="producto-iva" aria-invalid={!!errores.de('iva')} type="number" min={0} step={0.01} value={form.iva ?? 0} onChange={(e) => set('iva', Number(e.target.value))} required />
