@@ -32,6 +32,11 @@ const NAV: NavItem[] = [
       { key: 'compras', to: '/compras', icon: 'bi-cart-check', label: 'Compras' },
       { key: 'recepciones', to: '/recepciones', icon: 'bi-box-arrow-in-down', label: 'Recepciones' },
     ],
+  },    
+  {
+    group: 'Gastos', icon: 'bi-cash-coin', items: [
+      { key: 'gastos', to: '/gastos', icon: 'bi-receipt', label: 'Gastos' },
+    ],
   },
   {
     group: 'Inventarios', icon: 'bi-list-check', items: [
